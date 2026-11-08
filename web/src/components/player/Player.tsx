@@ -239,13 +239,27 @@ const Player = (props: PlayerProps) => {
 
 		let currentPeerConnection: RTCPeerConnection | null = null
 		let disposed = false
+		// Reconnect with backoff (1 s doubling to 15 s) instead of freezing when the connection drops
+		let retryDelay = 1000
+		let retryTimer: ReturnType<typeof setTimeout> | undefined
+		const scheduleReconnect = () => {
+			if (disposed) {
+				return
+			}
+			clearTimeout(retryTimer)
+			const delay = retryDelay
+			retryDelay = Math.min(retryDelay * 2, 15000)
+			retryTimer = setTimeout(setupPeerConnection, delay)
+		}
 		const beforeUnloadHandler = () => currentPeerConnection?.close()
 		window.addEventListener("beforeunload", beforeUnloadHandler)
 
 		const setupPeerConnection = () => {
+			clearTimeout(retryTimer)
 			const setupProps: SetupPeerConnectionProps = {
 				...peerConnectionConfig,
 				onStreamRestart: setupPeerConnection,
+				onConnectionLost: scheduleReconnect,
 			}
 
 			PeerConnectionSetup(setupProps)
@@ -255,8 +269,16 @@ const Player = (props: PlayerProps) => {
 						return
 					}
 					currentPeerConnection = peerConnection
+					peerConnection.addEventListener('connectionstatechange', () => {
+						if (peerConnection.connectionState === 'connected') {
+							retryDelay = 1000
+						}
+					})
 				})
-				.catch((err) => console.log("PeerConnectionConfig.Error", err))
+				.catch((err) => {
+					console.log("PeerConnectionConfig.Error", err)
+					scheduleReconnect()
+				})
 		}
 
 		setupPeerConnection()
@@ -269,6 +291,7 @@ const Player = (props: PlayerProps) => {
 			player?.removeEventListener('mousemove', handleMouseMove)
 
 			window.removeEventListener("beforeunload", beforeUnloadHandler)
+			clearTimeout(retryTimer)
 			currentPeerConnection?.close()
 			clearTimeout(videoOverlayVisibleTimeoutRef.current)
 		}
