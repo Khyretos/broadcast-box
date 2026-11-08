@@ -57,10 +57,12 @@ func setupNetworkTypes() []webrtc.NetworkType {
 
 	if networkTypesEnv != "" {
 		for networkTypeStr := range strings.SplitSeq(networkTypesEnv, "|") {
-			networkType, err := webrtc.NewNetworkType(networkTypeStr)
+			networkType, err := webrtc.NewNetworkType(strings.TrimSpace(networkTypeStr))
 			if err != nil {
-				networkTypes = append(networkTypes, networkType)
+				slog.Warn("Invalid NETWORK_TYPES entry", "value", networkTypeStr, "err", err)
+				continue
 			}
+			networkTypes = append(networkTypes, networkType)
 		}
 	} else {
 		// No network types found, use default values

@@ -7,6 +7,7 @@ services:
     restart: unless-stopped
     environment:
       UDP_MUX_PORT: 8181
+      NETWORK_TYPES: udp4   # offer viewers IPv4 candidates only (2026-11-08)
       INCLUDE_PUBLIC_IP_IN_NAT_1_TO_1_IP: "yes"
       NAT_1_TO_1_IP: ${IP_ADDRESS}
       NETWORK_TEST_ON_START: "false"
@@ -66,7 +67,7 @@ services:
       # Clips, change the left side to the folder on your server
       - ${CLIP_DIRECTORY:-./clips}:/clips
     ports:
-      - "8181:8181/udp"
+      - "0.0.0.0:8181:8181/udp"   # IPv4 only: no [::] docker-proxy (userland, drops WebRTC packets)
     networks:
       - outside
 
