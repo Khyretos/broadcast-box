@@ -60,6 +60,8 @@ export interface SetupPeerConnectionProps {
 	onLayerEndpointChange?: (endpoint: string) => void,
 	onStateChange: (state: SetupPeerConnectionStateChange) => void,
 	onStreamRestart: () => void,
+	// Called once when an established connection drops (SSE error, ICE failed/disconnected), so the player can reconnect
+	onConnectionLost?: () => void,
 	onDataChannelsChange?: (channels: PeerConnectionDataChannels, active: boolean) => void,
 }
 
@@ -86,6 +88,7 @@ export async function PeerConnectionSetup(props: SetupPeerConnectionProps): Prom
 		videoRef,
 		layerEndpointRef,
 		onStreamRestart,
+		onConnectionLost,
 		onStreamStatus,
 		onLayerStatus,
 		onAudioLayerChange,
@@ -121,7 +124,7 @@ export async function PeerConnectionSetup(props: SetupPeerConnectionProps): Prom
 		}
 	}
 
-	const closeConnection = () => {
+	const closeConnection = (lost = false) => {
 		if (isClosed) {
 			return
 		}
@@ -130,6 +133,9 @@ export async function PeerConnectionSetup(props: SetupPeerConnectionProps): Prom
 		evtSource?.close()
 		clearDataChannels()
 		peerConnection.close()
+		if (lost) {
+			onConnectionLost?.()
+		}
 	}
 
 	try {
@@ -185,7 +191,7 @@ export async function PeerConnectionSetup(props: SetupPeerConnectionProps): Prom
 
 		evtSource.onerror = (ev: Event) => {
 			console.error("PeerConnection.EventSource", ev)
-			closeConnection()
+			closeConnection(true)
 			onStateChange(SetupPeerConnectionStateChange.OFFLINE)
 		}
 
@@ -216,10 +222,11 @@ export async function PeerConnectionSetup(props: SetupPeerConnectionProps): Prom
 
 		peerConnection.addEventListener('connectionstatechange', () => {
 			if (
-				peerConnection.connectionState === 'closed' ||
 				peerConnection.connectionState === 'failed' ||
 				peerConnection.connectionState === 'disconnected'
 			) {
+				closeConnection(true)
+			} else if (peerConnection.connectionState === 'closed') {
 				closeConnection()
 			}
 		})
