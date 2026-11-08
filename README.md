@@ -599,3 +599,10 @@ The frontend ships the following browser routes:
 [license-url]: https://opensource.org/licenses/MIT
 [discord-image]: https://img.shields.io/discord/1162823780708651018?logo=discord
 [discord-invite-url]: https://discord.gg/An5jjhNUE3
+
+## Our server: IPv4-only media (2026-11-08)
+
+The UDP mux port is published on `0.0.0.0` only and `NETWORK_TYPES=udp4`, so viewers get IPv4 candidates only. Docker serves IPv6
+UDP through its userland `docker-proxy`, which drops packets under WebRTC load and made streams stall. `NETWORK_TYPES` parsing was
+also fixed (valid entries were skipped, so the setting never applied). Check in a viewer's browser: `chrome://webrtc-internals`
+(Chrome/Edge) or `about:webrtc` (Firefox) > the stream's connection > selected candidate pair: the remote candidate is an IPv4 address.
