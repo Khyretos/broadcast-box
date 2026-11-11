@@ -26,14 +26,14 @@ func getSettingEngine(isWHIP bool, tcpMuxCache map[string]ice.TCPMux, udpMuxCach
 		udpMuxOpts []ice.UDPMuxFromPortOption
 	)
 
-	setupNetworkTypes()
+	networkTypes := setupNetworkTypes()
 	setupNAT(&settingEngine)
 	setupInterfaceFilter(&settingEngine, &udpMuxOpts)
-	setupUDPMux(&settingEngine, isWHIP, udpMuxCache, udpMuxOpts)
+	setupUDPMux(&settingEngine, isWHIP, udpMuxCache, udpMuxOpts, networkTypes)
 	setupTCPMux(&settingEngine, tcpMuxCache)
 
 	settingEngine.SetDTLSEllipticCurves(elliptic.X25519, elliptic.P384, elliptic.P256)
-	settingEngine.SetNetworkTypes(setupNetworkTypes())
+	settingEngine.SetNetworkTypes(networkTypes)
 	settingEngine.DisableSRTCPReplayProtection(true)
 	settingEngine.DisableSRTPReplayProtection(true)
 	settingEngine.SetIncludeLoopbackCandidate(os.Getenv(environment.IncludeLoopbackCandidate) != "")
@@ -99,10 +99,16 @@ func setupTCPMux(settingEngine *webrtc.SettingEngine, tcpMuxCache map[string]ice
 // value at net.core.rmem_max.
 const defaultUDPMuxReadBufferSize = 8 * 1024 * 1024
 
-func setupUDPMux(settingEngine *webrtc.SettingEngine, isWHIP bool, udpMuxCache map[int]*ice.MultiUDPMuxDefault, udpMuxOpts []ice.UDPMuxFromPortOption) {
+func setupUDPMux(settingEngine *webrtc.SettingEngine, isWHIP bool, udpMuxCache map[int]*ice.MultiUDPMuxDefault, udpMuxOpts []ice.UDPMuxFromPortOption, networkTypes []webrtc.NetworkType) {
 	// Use UDP Mux port if set
 	if udpMuxPort := getUDPMuxPort(isWHIP); udpMuxPort != 0 {
 		udpMuxOpts = append(udpMuxOpts, ice.UDPMuxFromPortWithReadBufferSize(getUDPMuxReadBufferSize()))
+		iceNetworkTypes := make([]ice.NetworkType, len(networkTypes))
+		for i, networkType := range networkTypes {
+			iceNetworkTypes[i] = ice.NetworkType(networkType)
+		}
+		udpMuxOpts = append(udpMuxOpts, ice.UDPMuxFromPortWithNetworks(iceNetworkTypes...))
+
 		setUDPMuxPort(isWHIP, udpMuxPort, udpMuxCache, udpMuxOpts, settingEngine)
 	}
 }
