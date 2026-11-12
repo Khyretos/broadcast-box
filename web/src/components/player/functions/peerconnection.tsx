@@ -5,6 +5,8 @@ import { ChatAdapter } from "../../../hooks/useChatSession";
 import { ChatDataChannelAdapter, DATA_CHANNEL_LABEL as CHAT_DATA_CHANNEL_LABEL } from "./chatDataChannel";
 
 const REACTION_DATA_CHANNEL_LABEL = "bb-data-v1";
+// How long the connection may stay "disconnected" before the player reconnects
+const DISCONNECTED_GRACE_MS = 5000;
 
 export interface CurrentLayersMessage {
 	id: string,
@@ -94,7 +96,6 @@ export async function PeerConnectionSetup(props: SetupPeerConnectionProps): Prom
 		onAudioLayerChange,
 		onVideoLayerChange,
 		onLayerEndpointChange,
-		onStateChange,
 		onError,
 		onDataChannelsChange } = props
 
@@ -115,6 +116,7 @@ export async function PeerConnectionSetup(props: SetupPeerConnectionProps): Prom
 	let evtSource: EventSource | undefined
 	let dataChannelsPublished = false
 	let isClosed = false
+	let disconnectedTimer: ReturnType<typeof setTimeout> | undefined
 
 	const clearDataChannels = () => {
 		chatAdapter.detachChannel()
@@ -130,6 +132,7 @@ export async function PeerConnectionSetup(props: SetupPeerConnectionProps): Prom
 		}
 
 		isClosed = true
+		clearTimeout(disconnectedTimer)
 		evtSource?.close()
 		clearDataChannels()
 		peerConnection.close()
@@ -190,9 +193,8 @@ export async function PeerConnectionSetup(props: SetupPeerConnectionProps): Prom
 		evtSource = new EventSource(`${parsedLinkHeader['urn:ietf:params:whep:ext:core:server-sent-events'].url}`)
 
 		evtSource.onerror = (ev: Event) => {
+			// Only status and layer info come over SSE: keep playing, EventSource reconnects by itself
 			console.error("PeerConnection.EventSource", ev)
-			closeConnection(true)
-			onStateChange(SetupPeerConnectionStateChange.OFFLINE)
 		}
 
 		evtSource.addEventListener("streamStart", () => {
@@ -221,13 +223,17 @@ export async function PeerConnectionSetup(props: SetupPeerConnectionProps): Prom
 		await peerConnection.setRemoteDescription({ sdp: answer, type: 'answer' })
 
 		peerConnection.addEventListener('connectionstatechange', () => {
-			if (
-				peerConnection.connectionState === 'failed' ||
-				peerConnection.connectionState === 'disconnected'
-			) {
+			if (peerConnection.connectionState === 'disconnected') {
+				// ICE often recovers from a short network blip by itself, so only
+				// reconnect when it stays disconnected for a while
+				clearTimeout(disconnectedTimer)
+				disconnectedTimer = setTimeout(() => closeConnection(true), DISCONNECTED_GRACE_MS)
+			} else if (peerConnection.connectionState === 'failed') {
 				closeConnection(true)
 			} else if (peerConnection.connectionState === 'closed') {
 				closeConnection()
+			} else {
+				clearTimeout(disconnectedTimer)
 			}
 		})
 
