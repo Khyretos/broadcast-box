@@ -1,0 +1,22 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["local>khyretos/renovate"],
+  "packageRules": [
+    {
+      "description": "pion/webrtc v4 still uses dtls v3 and rtp v1, and our code hands their types to it. Lift when webrtc moves.",
+      "matchPackageNames": ["github.com/pion/dtls/v3", "github.com/pion/rtp"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
+      "description": "eslint-plugin-react 7.37 supports ESLint up to 9 only. Lift when it supports 10.",
+      "matchPackageNames": ["eslint", "@eslint/js"],
+      "allowedVersions": "<10"
+    },
+    {
+      "description": "typescript-eslint supports TypeScript below 6.1 only.",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<6.1"
+    }
+  ]
+}
