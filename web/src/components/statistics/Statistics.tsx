@@ -16,7 +16,7 @@ const filters: Record<Filter, (status: StatusResult) => boolean> = {
 };
 
 const Statistics = () => {
-  const { activeStreamsStatus, bitrateHistory, isStatusDisabled, refreshStatus, subscribe, unsubscribe } = useContext(StatusContext);
+  const { activeStreamsStatus, bitrateHistory, movingStreams, isStatusDisabled, refreshStatus, subscribe, unsubscribe } = useContext(StatusContext);
   const { locale } = useContext(LocaleContext)
   const { setTitle } = useContext(HeaderContext)
   const [nowMs, setNowMs] = useState<number>(() => Date.now())
@@ -85,7 +85,7 @@ const Statistics = () => {
               type="button"
               aria-pressed={filter === name}
               onClick={() => setFilter(name)}
-              className={`h-10 rounded-lg border px-3 font-medium ${filter === name ? "border-field bg-field text-on-field" : "border-line-2 hover:bg-hover"}`}
+              className={`h-10 rounded-lg border px-3 font-medium ${filter === name ? "border-mark bg-pick" : "border-line-2 hover:bg-hover"}`}
             >
               {filterNames[name]} <span className="tabular-nums">{found.filter(filters[name]).length}</span>
             </button>
@@ -101,6 +101,7 @@ const Statistics = () => {
           status={status}
           samples={bitrateHistory[status.streamKey] ?? []}
           nowMs={nowMs}
+          moving={movingStreams.has(status.streamKey)}
         />
       ))}
     </div>

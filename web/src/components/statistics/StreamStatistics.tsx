@@ -11,6 +11,7 @@ interface Props {
   status: StatusResult;
   samples: BitrateSample[];
   nowMs: number;
+  moving: boolean;
 }
 
 const Fact = (props: { label: string, children: React.ReactNode }) => (
@@ -66,9 +67,9 @@ export default function StreamStatistics(props: Props) {
   ];
 
   return (
-    <article className="flex flex-col gap-5 rounded-xl border border-line bg-surface p-4 sm:p-5">
+    <article className={`flex flex-col gap-5 rounded-xl border border-line bg-surface p-4 sm:p-5 ${props.moving ? "kk-run" : ""}`}>
       <header className="flex items-center gap-3">
-        <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-live" />
+        <span className={`h-2.5 w-2.5 shrink-0 rounded-full bg-live ${props.moving ? "kk-pulse" : ""}`} />
         <div className="min-w-0 flex-1">
           <h2 className="truncate text-lg font-bold">{status.streamKey}</h2>
           {status.motd && <p className="truncate text-sm text-ink-2">{status.motd}</p>}
@@ -96,7 +97,7 @@ export default function StreamStatistics(props: Props) {
         </Fact>
       </dl>
 
-      {status.videoTracks.length > 0 && <BitrateChart samples={props.samples} />}
+      {status.videoTracks.length > 0 && <BitrateChart samples={props.samples} moving={props.moving} />}
 
       <div className="grid gap-x-12 gap-y-5 lg:grid-cols-2">
         <Table

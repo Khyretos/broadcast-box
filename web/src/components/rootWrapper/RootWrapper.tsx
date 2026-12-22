@@ -18,7 +18,7 @@ const RootWrapper = () => {
   return (
     <div className="flex flex-col min-h-screen">
       {navbarEnabled && (
-        <nav className='fixed top-0 z-50 flex h-14 w-full items-stretch gap-2 border-b border-line bg-surface px-3 sm:gap-4 sm:px-6'>
+        <nav className='kk-bar fixed top-0 z-50 flex h-14 w-full items-stretch gap-2 border-b border-line bg-surface px-3 sm:gap-4 sm:px-6'>
           <Link to="/" className='flex min-w-0 items-center text-lg font-bold'>
             <span className="truncate">{title}</span>
           </Link>

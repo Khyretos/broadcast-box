@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './kk-theme.css';
+@import './kk-tool.css';
 
 @font-face {
 	font-family: 'Inter';
@@ -24,67 +25,18 @@
 	font-display: swap;
 }
 
-/* What this app needs on top of kk-theme.css. The --s-* colours stand for a state:
-   use them for dots, borders and lines, never for text. */
-:root,
-:root[data-kk='kompas-dark'] {
-	--panel-2: #241935;
-	--input: #120c1d;
-	--hover: #2d2042;
-	--line-2: #604c86;
-	--s-live: #35c98a;
-	--s-wait: #e08513;
-	--s-fail: #e0405e;
-	--s-data: #8d5fe0;
-}
-
-:root[data-kk='kompas-light'] {
-	--panel-2: #f8f4fd;
-	--input: #ffffff;
-	--hover: #efe6fa;
-	--line-2: #a78fca;
-	--s-live: #17895b;
-	--s-wait: #d97706;
-	--s-fail: #c62848;
-	--s-data: #6f42b5;
-}
-
-:root[data-kk='dark'] {
-	--field: #4a4a54;
-	--panel-2: #28282d;
-	--input: #161619;
-	--hover: #303036;
-	--line-2: #5b5b64;
-	--s-live: #35c98a;
-	--s-wait: #d98a1f;
-	--s-fail: #e0454f;
-	--s-data: #3f83f0;
-}
-
-:root[data-kk='light'] {
-	--bg: #f4f4f5;
-	--panel-2: #f7f7f8;
-	--input: #ffffff;
-	--hover: #ededf0;
-	--line-2: #a9a9b2;
-	--s-live: #17895b;
-	--s-wait: #d97706;
-	--s-fail: #c62838;
-	--s-data: #2563d9;
-}
-
 /* Controls that lie on the video stay dark in every theme */
 .on-video {
 	color-scheme: dark;
-	color: #ffffff;
-	--surface: #18181b;
-	--input: #18181b;
-	--hover: #3a3a41;
-	--line: #55555d;
-	--line-2: #77777f;
-	--ink: #ffffff;
-	--ink-2: #d6d6dc;
-	--focus: #ffffff;
+	color: var(--kk-white);
+	--surface: var(--kk-plum);
+	--input: var(--kk-plum);
+	--hover: var(--kk-plum-2);
+	--line: color-mix(in srgb, var(--kk-lilac) 45%, transparent);
+	--line-2: var(--line);
+	--ink: var(--kk-white);
+	--ink-2: var(--kk-text-2-dark);
+	--focus: var(--kk-orange);
 }
 
 /* bg-surface, text-ink-2, border-line and so on. "inline" keeps the variable in the
@@ -102,8 +54,7 @@
 	--color-line-2: var(--line-2);
 	--color-ink: var(--ink);
 	--color-ink-2: var(--ink-2);
-	--color-field: var(--field);
-	--color-on-field: var(--on-field);
+	--color-pick: var(--pick);
 	--color-accent: var(--accent);
 	--color-accent-hover: var(--accent-hover);
 	--color-on-accent: var(--on-accent);
@@ -111,7 +62,7 @@
 	--color-live: var(--s-live);
 	--color-wait: var(--s-wait);
 	--color-fail: var(--s-fail);
-	--color-data: var(--s-data);
+	--color-data: var(--s-meas);
 }
 
 @layer base {

@@ -15,7 +15,7 @@ const AvailableStreams = (props: AvailableStreamsProps) => {
   const { locale } = useContext(LocaleContext)
   const [search, setSearch] = useState("")
 
-  const { activeStreamsStatus, isStatusDisabled, refreshStatus, subscribe, unsubscribe } = useContext(StatusContext)
+  const { activeStreamsStatus, movingStreams, isStatusDisabled, refreshStatus, subscribe, unsubscribe } = useContext(StatusContext)
 
   useEffect(() => {
     subscribe()
@@ -64,15 +64,15 @@ const AvailableStreams = (props: AvailableStreamsProps) => {
 
       {message && <p className="rounded-xl border border-dashed border-line-2 px-4 py-8 text-center text-ink-2">{message}</p>}
 
-      <ul className={`flex flex-col gap-2 ${props.showHeader === false ? "max-h-72 overflow-y-auto" : ""}`}>
+      <ul className={`flex flex-col gap-3 ${props.showHeader === false ? "max-h-72 overflow-y-auto" : ""}`}>
         {visibleStreams?.map((status) => (
           <li key={status.streamKey}>
             <button
               type="button"
               onClick={() => onStreamClick(status.streamKey)}
-              className="flex w-full items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-start hover:border-line-2 hover:bg-hover"
+              className={`flex w-full items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-start hover:border-mark hover:bg-hover ${movingStreams.has(status.streamKey) ? "kk-run" : ""}`}
             >
-              <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-live" />
+              <span className={`h-2.5 w-2.5 shrink-0 rounded-full bg-live ${movingStreams.has(status.streamKey) ? "kk-pulse" : ""}`} />
               <span className="min-w-0 flex-1">
                 <span className="block truncate font-semibold">{status.streamKey}</span>
                 {status.motd && <span className="block truncate text-sm text-ink-2">{status.motd}</span>}

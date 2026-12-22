@@ -5,6 +5,7 @@ import { bytesToMbps, formatDuration } from "../../utilities/format";
 
 interface Props {
   samples: BitrateSample[];
+  moving: boolean;
 }
 
 const HEIGHT = 64;
@@ -58,12 +59,18 @@ export default function BitrateChart(props: Props) {
           <polyline
             points={samples.map((sample) => `${x(sample)},${y(sample)}`).join(" ")}
             fill="none"
-            stroke="var(--s-data)"
+            stroke="var(--s-meas)"
             strokeWidth="2"
             strokeLinejoin="round"
             vectorEffect="non-scaling-stroke"
           />
         </svg>
+        {!hovered && (
+          <span
+            className={`pointer-events-none absolute right-0 h-2 w-2 rounded-full bg-live ${props.moving ? "kk-pulse" : ""}`}
+            style={{ top: y(newest) - 4 }}
+          />
+        )}
         {hovered && (
           <>
             <span className="pointer-events-none absolute inset-y-0 w-px bg-line-2" style={{ left: `${x(hovered)}%` }} />

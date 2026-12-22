@@ -249,7 +249,7 @@ const MediaPicker = (props: MediaPickerProps) => {
 						type="button"
 						key={value}
 						onClick={() => setTab(value)}
-						className={`flex-1 rounded px-2 py-1 text-xs font-semibold ${tab === value ? "bg-field text-on-field" : "text-ink-2 hover:text-ink"}`}
+						className={`flex-1 rounded px-2 py-1 text-xs font-semibold ${tab === value ? "bg-pick text-ink" : "text-ink-2 hover:text-ink"}`}
 					>
 						{tabLabel(value)}
 					</button>

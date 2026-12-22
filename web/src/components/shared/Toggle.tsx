@@ -31,7 +31,7 @@ export default function Toggle(props: Props) {
           type="button"
           onClick={() => props.onClickLeft?.()}
           aria-pressed={props.selected === "Left"}
-          className={`flex flex-1 items-center justify-center gap-2 border border-line-2 px-4 py-2 text-sm font-semibold rounded-s-lg ${props.selected === "Left" ? "bg-field text-on-field" : "hover:bg-hover"}`}>
+          className={`flex flex-1 items-center justify-center gap-2 border border-line-2 px-4 py-2 text-sm font-semibold rounded-s-lg ${props.selected === "Left" ? "bg-pick shadow-[inset_0_-3px_0_var(--mark)]" : "hover:bg-hover"}`}>
 
           {props.iconLeft && getIcon(props.iconLeft)}
           {props.titleLeft}
@@ -41,7 +41,7 @@ export default function Toggle(props: Props) {
           type="button"
           onClick={() => props.onClickRight?.()}
           aria-pressed={props.selected === "Right"}
-          className={`flex flex-1 items-center justify-center gap-2 border border-line-2 px-4 py-2 text-sm font-semibold rounded-e-lg border-s-0 ${props.selected === "Right" ? "bg-field text-on-field" : "hover:bg-hover"}`}>
+          className={`flex flex-1 items-center justify-center gap-2 border border-line-2 px-4 py-2 text-sm font-semibold rounded-e-lg border-s-0 ${props.selected === "Right" ? "bg-pick shadow-[inset_0_-3px_0_var(--mark)]" : "hover:bg-hover"}`}>
 
           {props.iconRight && getIcon(props.iconRight)}
           {props.titleRight}
