@@ -3,53 +3,77 @@ import { localeInterface } from "./localeInterface"
 const locale_da: localeInterface = {
   locale: "da",
   frontpage: {
-    welcome: "Velkommen til Broadcast Box",
-    welcome_subtitle: "Broadcast Box er et værktøj, der gør det muligt at streame video i høj kvalitet i realtid ved hjælp af de nyeste video-codecs og WebRTC-teknologi.",
+    watch_or_stream: "Se eller stream",
 
-    toggle_watch: "Jeg vil se",
-    toggle_stream: "Jeg vil streame",
+    toggle_watch: "Se",
+    toggle_stream: "Stream",
 
     stream_input_label: "Stream-nøgle",
-    stream_input_placeholder_share: "Indsæt nøglen til det stream, du vil dele",
-    stream_input_placeholder_join: "Indsæt nøglen til det stream, du vil deltage i",
+    stream_input_placeholder_share: "Navn til dit stream",
+    stream_input_placeholder_join: "Nøglen til streamet",
 
-    stream_button_stream_start: "Start stream",
-    stream_button_stream_join: "Deltag i stream",
+    stream_button_stream_start: "Klargør stream",
+    stream_button_stream_join: "Se",
   },
 
   available_streams: {
-    title: "Aktuelle streams",
-    stream_join_message: "Klik på et stream for at deltage",
-    no_streams_message: "Ingen streams tilgængelige i øjeblikket",
+    title: "Live nu",
+    no_streams_message: "Ingen er live",
+    search: "Søg i streams",
+    no_match: "Intet stream passer",
+    status_disabled: "Denne server viser ikke sine streams. Brug en nøgle.",
+    viewers: "seere",
+    loading: "Indlæser",
+  },
+
+  navigation: {
+    streams: "Streams",
+    statistics: "Statistik",
+    language: "Sprog",
+    theme: "Tema",
+    theme_auto: "Følg min enhed",
+    theme_kompas_light: "Kompas lys",
+    theme_kompas_dark: "Kompas mørk",
+    theme_light: "Lys",
+    theme_dark: "Mørk",
   },
 
   statistics: {
     title: "Statistik",
-    no_statistics_available: "Ingen statistik tilgængelig i øjeblikket",
-    no_sessions: "Ingen sessioner tilgængelige",
+    no_statistics_available: "Ingen er live",
+    no_sessions: "Ingen seere",
+    search: "Søg i streams",
+    no_match: "Intet stream passer",
 
-    whep_sessions: "WHEP-sessioner",
+    filter_all: "Alle",
+    filter_watched: "Med seere",
+    filter_loss: "Taber pakker",
+
+    live: "Live",
+    uptime: "Oppetid",
+    viewers: "Seere",
+    incoming: "Ind",
+    outgoing: "Ud",
+    loss: "Tabte pakker",
+    last_key_frame: "Sidste nøglebillede",
+    ago: "siden",
+    incoming_chart: "Indgående video, sidste 10 minutter",
+    collecting: "Indsamler data",
 
     video: "Video",
-    video_tracks: "Videospor",
-    video_track_not_available: "Ingen videospor",
-    video_bitrate: "Bitrate",
-    video_bitrate_total_out: "Bitrate ud",
-
     audio: "Lyd",
-    audio_tracks: "Lydspor",
-    audio_track_not_available: "Ingen lydspor",
+    tracks: "Spor",
+    track: "Spor",
+    no_tracks: "Ingen spor",
 
-    button_watch_stream: "Se stream",
+    button_watch_stream: "Se",
 
-    rid: "RID",
+    viewer: "Seer",
     layer: "Lag",
-    packets_received: "Modtagne pakker",
-    packets_dropped: "Tabte pakker",
-    packets_written: "Sendte pakker",
-    last_key_frame: "Sidste nøglebillede",
-    timestamp: "Tidsstempel",
-    sequence_number: "Sekvensnummer"
+    bitrate: "Bitrate",
+    packets_received: "Modtaget",
+    packets_dropped: "Tabt",
+    packets_written: "Sendt",
   },
 
   player_header: {
@@ -132,12 +156,14 @@ const locale_da: localeInterface = {
   },
 
   admin_page_logging: {
+    search: "Søg",
     title: "Logning",
     table_header_setting_name: "Indstilling",
     table_header_value: "Værdi"
   },
 
   admin_page_profiles: {
+    search: "Søg",
     title: "Profiloversigt",
 
     add_profile_modal_title: "Tilføj profil",
@@ -159,6 +185,7 @@ const locale_da: localeInterface = {
   },
 
   admin_page_status_page: {
+    search: "Søg",
     title: "Stream-statusoversigt",
 
     table_header_stream_key: "Stream-nøgle",
@@ -176,7 +203,8 @@ const locale_da: localeInterface = {
     button_accept: "Acceptér"
   },
   shared_component_text_input_modal: {
-    button_accept: "Acceptér"
+    button_accept: "Acceptér",
+    button_close: "Luk"
   },
   shared_component_text_input_dialog: {
     button_accept: "Acceptér"

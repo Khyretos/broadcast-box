@@ -1,34 +1,95 @@
 @import 'tailwindcss';
+@import './kk-theme.css';
+@import './kk-fx.css';
+@import './kk-tool.css';
+
+@font-face {
+	font-family: 'Inter';
+	src: url('./fonts/inter-ext.woff2') format('woff2');
+	font-weight: 100 900;
+	font-display: swap;
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F;
+}
+
+@font-face {
+	font-family: 'Inter';
+	src: url('./fonts/inter.woff2') format('woff2');
+	font-weight: 100 900;
+	font-display: swap;
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215;
+}
+
+@font-face {
+	font-family: 'JetBrains Mono';
+	src: url('./fonts/jetbrains-mono.woff2') format('woff2');
+	font-weight: 100 800;
+	font-display: swap;
+}
+
+/* Controls that lie on the video stay dark in every theme */
+.on-video {
+	color-scheme: dark;
+	color: var(--kk-white);
+	--surface: var(--kk-night-2);
+	--input: var(--kk-night-2);
+	--hover: var(--kk-night-3);
+	--line: color-mix(in srgb, var(--kk-white) 34%, transparent);
+	--line-2: var(--line);
+	--ink: var(--kk-white);
+	--ink-2: color-mix(in srgb, var(--kk-white) 80%, var(--kk-night));
+	--focus: var(--kk-orange);
+}
+
+/* bg-surface, text-ink-2, border-line and so on. "inline" keeps the variable in the
+   utility, so .on-video can change it for one part of the page. */
+@theme inline {
+	--font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+	--color-page: var(--bg);
+	--color-surface: var(--surface);
+	--color-panel-2: var(--panel-2);
+	--color-input: var(--input);
+	--color-hover: var(--hover);
+	--color-line: var(--line);
+	--color-line-2: var(--line-2);
+	--color-ink: var(--ink);
+	--color-ink-2: var(--ink-2);
+	--color-pick: var(--pick);
+	--color-accent: var(--accent);
+	--color-accent-hover: var(--accent-hover);
+	--color-on-accent: var(--on-accent);
+	--color-mark: var(--mark);
+	--color-live: var(--s-live);
+	--color-wait: var(--s-wait);
+	--color-fail: var(--s-fail);
+	--color-data: var(--s-meas);
+}
 
 @layer base {
 	body {
 		margin: 0;
-		font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
-			'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+		background: var(--bg);
+		color: var(--ink);
 		-webkit-font-smoothing: antialiased;
 		-moz-osx-font-smoothing: grayscale;
 	}
 
-	code {
-		font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
-	}
-}
-
-/*
-  The default border color has changed to `currentColor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
-@layer base {
 	*,
 	::after,
 	::before,
 	::backdrop,
 	::file-selector-button {
-		border-color: var(--color-gray-200, currentColor);
+		border-color: var(--line);
+	}
+
+	button:not(:disabled) {
+		cursor: pointer;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--focus);
+		outline-offset: 2px;
 	}
 }
 
@@ -60,8 +121,8 @@
 	width: 14px;
 	height: 28px;
 	border-radius: 4px;
-	background: #f4f4f5;
-	border: 2px solid #a855f7;
+	background: var(--ink);
+	border: 2px solid var(--accent);
 	cursor: ew-resize;
 }
 
@@ -70,8 +131,8 @@
 	width: 10px;
 	height: 24px;
 	border-radius: 4px;
-	background: #f4f4f5;
-	border: 2px solid #a855f7;
+	background: var(--ink);
+	border: 2px solid var(--accent);
 	cursor: ew-resize;
 }
 

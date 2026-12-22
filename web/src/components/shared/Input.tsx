@@ -1,4 +1,4 @@
-import { Dispatch, SetStateAction } from "react";
+import { Dispatch, SetStateAction, useId } from "react";
 
 interface Props {
   label?: string;
@@ -13,16 +13,18 @@ interface Props {
 }
 
 export default function Input(props: Props) {
+  const id = useId()
 
   return (
     <div>
       {props.label && (
-        <label className='block text-sm font-bold mb-2'>
+        <label htmlFor={id} className='block text-sm font-semibold mb-1.5'>
           {props.label}
         </label>
       )}
 
       <input
+        id={id}
         type='text'
         value={props.value}
         placeholder={props.placeholder}
@@ -35,7 +37,7 @@ export default function Input(props: Props) {
             props.onKeyUp?.()
           }
         })}
-        className={`mb-2 appearance-none border w-full py-2 px-3 leading-tight focus:outline-hidden focus:shadow-outline bg-gray-700 border-gray-700 text-white rounded-sm shadow-md placeholder-gray-200 ${props.classNames}`}
+        className={`w-full rounded-lg border border-line-2 bg-input px-3 py-2.5 text-ink placeholder:text-ink-2 ${props.classNames ?? ""}`}
       />
     </div>
   );

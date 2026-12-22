@@ -161,36 +161,36 @@ const ClipEditor = (props: ClipEditorProps) => {
 		<div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
 			<div className="absolute inset-0 bg-black/70" onClick={onClose} />
 
-			<div className="relative flex max-h-full w-full max-w-3xl flex-col gap-3 overflow-y-auto rounded-lg bg-gray-800 p-4 text-gray-100 shadow-xl">
+			<div className="relative flex max-h-full w-full max-w-3xl flex-col gap-3 overflow-y-auto rounded-lg bg-surface p-4 text-ink shadow-xl">
 				<div className="flex items-center justify-between">
 					<h2 className="flex items-center gap-2 text-lg font-semibold">
 						<ScissorsIcon className="h-5 w-5" />
 						{state.kind === "published" ? locale.clips.editor_published : locale.clips.editor_title}
 					</h2>
-					<button onClick={onClose} className="rounded-full p-1 hover:bg-gray-700" title={locale.clips.editor_close}>
+					<button onClick={onClose} className="rounded-full p-1 hover:bg-hover" title={locale.clips.editor_close}>
 						<XMarkIcon className="h-5 w-5" />
 					</button>
 				</div>
 
 				{state.kind === "loading" && (
-					<div className="flex aspect-video items-center justify-center rounded-md bg-gray-950 text-sm text-gray-300">
+					<div className="flex aspect-video items-center justify-center rounded-md bg-black text-sm text-ink-2">
 						<span className="animate-pulse">{locale.clips.editor_preparing}</span>
 					</div>
 				)}
 
 				{state.kind === "error" && (
-					<div className="rounded-md border border-red-400 bg-red-950/40 p-3 text-sm text-red-200">{state.message}</div>
+					<div className="rounded-md border border-fail bg-surface p-3 text-sm text-ink">{state.message}</div>
 				)}
 
 				{state.kind === "published" && (
 					<>
-						<video className="aspect-video w-full rounded-md bg-gray-950" src={clipVideoUrl(state.clip)} controls autoPlay playsInline />
+						<video className="aspect-video w-full rounded-md bg-black" src={clipVideoUrl(state.clip)} controls autoPlay playsInline />
 						<p className="font-semibold">{state.clip.title}</p>
 						<div className="flex justify-end gap-2">
-							<a href={clipVideoUrl(state.clip, true)} className="rounded-md bg-gray-700 px-3 py-2 text-sm hover:bg-gray-600">
+							<a href={clipVideoUrl(state.clip, true)} className="rounded-md bg-hover px-3 py-2 text-sm hover:bg-hover">
 								{locale.clips.button_download}
 							</a>
-							<button onClick={onClose} className="rounded-md bg-blue-600 px-3 py-2 text-sm hover:bg-blue-500">
+							<button onClick={onClose} className="kk-btn kk-solid rounded-md bg-accent text-on-accent px-3 py-2 text-sm hover:bg-accent-hover">
 								{locale.clips.editor_close}
 							</button>
 						</div>
@@ -200,13 +200,13 @@ const ClipEditor = (props: ClipEditorProps) => {
 				{draft && (
 					<>
 						{isPreviewUnsupported ? (
-							<div className="flex aspect-video items-center justify-center rounded-md bg-gray-950 p-6 text-center text-sm text-gray-300">
+							<div className="flex aspect-video items-center justify-center rounded-md bg-black p-6 text-center text-sm text-ink-2">
 								{locale.clips.editor_preview_unsupported}
 							</div>
 						) : (
 							<video
 								ref={videoRef}
-								className="aspect-video w-full rounded-md bg-gray-950"
+								className="aspect-video w-full rounded-md bg-black"
 								src={clipDraftVideoUrl(draft.id)}
 								controls
 								playsInline
@@ -221,16 +221,16 @@ const ClipEditor = (props: ClipEditorProps) => {
 
 						{/* Selection: two range inputs sharing one track */}
 						<div>
-							<div className="mb-1 flex justify-between text-xs text-gray-300">
+							<div className="mb-1 flex justify-between text-xs text-ink-2">
 								<span>{locale.clips.editor_selection}</span>
 								<span>
 									{locale.clips.editor_length}: <span className="font-mono">{formatClipTime(end - start)}</span>
 								</span>
 							</div>
 							<div className="relative h-8">
-								<div className="absolute top-1/2 h-2 w-full -translate-y-1/2 rounded-full bg-gray-700" />
+								<div className="absolute top-1/2 h-2 w-full -translate-y-1/2 rounded-full bg-hover" />
 								<div
-									className="absolute top-1/2 h-2 -translate-y-1/2 rounded-full bg-purple-500"
+									className="absolute top-1/2 h-2 -translate-y-1/2 rounded-full bg-accent"
 									style={{ left: percent(start), width: `calc(${percent(end)} - ${percent(start)})` }}
 								/>
 								<input
@@ -254,19 +254,19 @@ const ClipEditor = (props: ClipEditorProps) => {
 									className="clip-range-thumb pointer-events-none absolute inset-0 h-8 w-full appearance-none bg-transparent"
 								/>
 							</div>
-							<div className="mt-1 flex justify-between font-mono text-xs text-gray-300">
+							<div className="mt-1 flex justify-between font-mono text-xs text-ink-2">
 								<span>{locale.clips.editor_start} {formatClipTime(start)}</span>
 								<span>{locale.clips.editor_end} {formatClipTime(end)}</span>
 							</div>
 							{maxLength < duration && (
-								<p className="mt-1 text-xs text-gray-400">
+								<p className="mt-1 text-xs text-ink-2">
 									{locale.clips.editor_max_length.replace("{seconds}", String(Math.round(maxLength)))}
 								</p>
 							)}
 						</div>
 
 						<div className="flex flex-col gap-1">
-							<label className="text-sm text-gray-300" htmlFor="clip-title">{locale.clips.editor_title_label}</label>
+							<label className="text-sm text-ink-2" htmlFor="clip-title">{locale.clips.editor_title_label}</label>
 							<input
 								id="clip-title"
 								type="text"
@@ -275,28 +275,28 @@ const ClipEditor = (props: ClipEditorProps) => {
 								onChange={(event) => setTitle(event.target.value)}
 								onKeyDown={(event) => event.key === "Enter" && !isPublishing && void publish()}
 								placeholder={`${defaultTitle} — ${locale.clips.editor_title_placeholder}`}
-								className="h-10 rounded-md border border-gray-700 bg-gray-900 px-3 text-sm placeholder:text-gray-500 focus:outline-hidden"
+								className="h-10 rounded-md border border-line bg-surface px-3 text-sm placeholder:text-ink-2 focus:outline-hidden"
 							/>
 						</div>
 
 						{publishError && (
-							<div className="rounded-md border border-red-400 bg-red-950/40 p-2 text-sm text-red-200">{publishError}</div>
+							<div className="rounded-md border border-fail bg-surface p-2 text-sm text-ink">{publishError}</div>
 						)}
 
 						<div className="flex flex-wrap justify-end gap-2">
 							{!isPreviewUnsupported && (
-								<button onClick={playSelection} className="mr-auto flex items-center gap-1 rounded-md bg-gray-700 px-3 py-2 text-sm hover:bg-gray-600">
+								<button onClick={playSelection} className="mr-auto flex items-center gap-1 rounded-md bg-hover px-3 py-2 text-sm hover:bg-hover">
 									<PlayIcon className="h-4 w-4" />
 									{locale.clips.editor_preview_selection}
 								</button>
 							)}
-							<button onClick={onClose} className="rounded-md bg-gray-700 px-3 py-2 text-sm hover:bg-gray-600">
+							<button onClick={onClose} className="rounded-md bg-hover px-3 py-2 text-sm hover:bg-hover">
 								{locale.clips.editor_cancel}
 							</button>
 							<button
 								onClick={() => void publish()}
 								disabled={isPublishing}
-								className="flex items-center gap-1 rounded-md bg-purple-600 px-3 py-2 text-sm font-semibold hover:bg-purple-500 disabled:cursor-wait disabled:opacity-60"
+								className="flex items-center gap-1 rounded-md bg-accent text-on-accent px-3 py-2 text-sm font-semibold hover:bg-accent-hover disabled:cursor-wait disabled:opacity-60"
 							>
 								<ScissorsIcon className="h-4 w-4" />
 								{isPublishing ? locale.clips.editor_publishing : locale.clips.editor_publish}

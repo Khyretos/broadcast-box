@@ -19,7 +19,7 @@ export const StatusMessageComponent = (props: StatusMessageComponentProps) => {
 		{state === "Error" && (
 			<div className="relative flex z-25 w-full h-full font-light leading-tight text-4xl text-center justify-center">
 				<div className='flex flex-col justify-center items-center'>
-					<VideoCameraSlashIcon className="w-32 h-32 fill-red-700" />
+					<VideoCameraSlashIcon className="w-32 h-32" />
 					<div className='flex flex-col'>
 						<div>
 							{streamKey}

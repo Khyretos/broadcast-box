@@ -3,53 +3,77 @@ import { localeInterface } from "./localeInterface"
 const locale_en: localeInterface = {
   locale: "en",
   frontpage: {
-    welcome: "Welcome to Broadcast Box",
-    welcome_subtitle: "Broadcast Box is a tool that allows you to efficiently stream high-quality video in real time, using the latest in video codecs and WebRTC technology.",
+    watch_or_stream: "Watch or stream",
 
-    toggle_watch: "I want to watch",
-    toggle_stream: "I want to stream",
+    toggle_watch: "Watch",
+    toggle_stream: "Stream",
 
     stream_input_label: "Stream key",
-    stream_input_placeholder_share: "Insert the key of the stream you want to share",
-    stream_input_placeholder_join: "Insert the key of the stream you want to join",
+    stream_input_placeholder_share: "Name for your stream",
+    stream_input_placeholder_join: "Key of the stream",
 
-    stream_button_stream_start: "Start stream",
-    stream_button_stream_join: "Join stream",
+    stream_button_stream_start: "Set up stream",
+    stream_button_stream_join: "Watch",
   },
 
   available_streams: {
-    title: "Current streams",
-    stream_join_message: "Click a stream to join it",
-    no_streams_message: "No streams currently available",
+    title: "Live now",
+    no_streams_message: "Nobody is live",
+    search: "Search streams",
+    no_match: "No stream matches",
+    status_disabled: "This server does not list its streams. Use a key.",
+    viewers: "viewers",
+    loading: "Loading",
+  },
+
+  navigation: {
+    streams: "Streams",
+    statistics: "Statistics",
+    language: "Language",
+    theme: "Theme",
+    theme_auto: "Follow my device",
+    theme_kompas_light: "Kompas light",
+    theme_kompas_dark: "Kompas dark",
+    theme_light: "Light",
+    theme_dark: "Dark",
   },
 
   statistics: {
     title: "Statistics",
-    no_statistics_available: "No statistics currently available",
-    no_sessions: "No sessions available",
+    no_statistics_available: "Nobody is live",
+    no_sessions: "No viewers",
+    search: "Search streams",
+    no_match: "No stream matches",
 
-    whep_sessions: "WHEP Sessions",
+    filter_all: "All",
+    filter_watched: "Watched",
+    filter_loss: "Losing packets",
+
+    live: "Live",
+    uptime: "Uptime",
+    viewers: "Viewers",
+    incoming: "In",
+    outgoing: "Out",
+    loss: "Packets lost",
+    last_key_frame: "Last key frame",
+    ago: "ago",
+    incoming_chart: "Incoming video, last 10 minutes",
+    collecting: "Collecting data",
 
     video: "Video",
-    video_tracks: "Video tracks",
-    video_track_not_available: "No video tracks",
-    video_bitrate: "Bitrate",
-    video_bitrate_total_out: "Bitrate outgoing",
-
     audio: "Audio",
-    audio_tracks: "Audio tracks",
-    audio_track_not_available: "No audio tracks",
+    tracks: "Tracks",
+    track: "Track",
+    no_tracks: "No tracks",
 
-    button_watch_stream: "Watch stream",
+    button_watch_stream: "Watch",
 
-    rid: "RID",
-    layer: "Layers",
-    packets_received: "Packets received",
-    packets_dropped: "Packets dropped",
-    packets_written: "Packets written",
-    last_key_frame: "Last key frame",
-    timestamp: "Timestamp",
-    sequence_number: "Seq. number"
+    viewer: "Viewer",
+    layer: "Layer",
+    bitrate: "Bitrate",
+    packets_received: "Received",
+    packets_dropped: "Dropped",
+    packets_written: "Sent",
   },
 
   player_header: {
@@ -132,12 +156,14 @@ const locale_en: localeInterface = {
   },
 
   admin_page_logging: {
+    search: "Search",
     title: "Logging",
     table_header_setting_name: "Setting",
     table_header_value: "Value"
   },
 
   admin_page_profiles: {
+    search: "Search",
     title: "Profiles Overview",
 
     add_profile_modal_title: "Add Profile",
@@ -159,6 +185,7 @@ const locale_en: localeInterface = {
   },
 
   admin_page_status_page: {
+    search: "Search",
     title: "Stream Status Overview",
 
     table_header_stream_key: "Stream Key",
@@ -176,7 +203,8 @@ const locale_en: localeInterface = {
     button_accept: "Accept"
   },
   shared_component_text_input_modal: {
-    button_accept: "Accept"
+    button_accept: "Accept",
+    button_close: "Close"
   },
   shared_component_text_input_dialog: {
     button_accept: "Accept"

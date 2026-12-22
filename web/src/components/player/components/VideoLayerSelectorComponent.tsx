@@ -58,7 +58,7 @@ const VideoLayerSelectorComponent = (props: QualityComponentProps) => {
 	return (
 		<div className="h-full flex" title={labelled ? formatLayerLabel(labelled) : undefined}>
 			<ChartBarIcon
-				className={props.hasPacketLoss ? "text-orange-600" : "" + (props.layers.length === 0 ? "opacity-25" : "")}
+				className={props.hasPacketLoss ? "text-ink" : "" + (props.layers.length === 0 ? "opacity-25" : "")}
 				onClick={() => setIsOpen((prev) => props.layers.length <= 1 ? false : !prev)} />
 
 			{isOpen && (
@@ -78,12 +78,12 @@ const VideoLayerSelectorComponent = (props: QualityComponentProps) => {
 						leading-tight
 						focus:outline-hidden
 						focus:shadow-outline
-						bg-gray-700
-						border-gray-700
-						text-white
+						bg-hover
+						border-line
+						text-ink
 						rounded-sm
 						shadow-md
-						placeholder-gray-200">
+						placeholder:text-ink-2">
 					{
 						layerList
 					}

@@ -5,6 +5,8 @@ import ModalTextInput from "../../shared/ModalTextInput";
 import ModalMessageBox from "../../shared/ModalMessageBox";
 import { LocaleContext } from "../../../providers/LocaleProvider";
 import { getIcon } from "../../shared/Icons";
+import SearchInput from "../../shared/SearchInput";
+import { matchesSearch } from "../../../utilities/format";
 import {
   clearAdminToken,
   getAdminAuthorizationHeader,
@@ -23,6 +25,7 @@ const ProfilesPage = () => {
   const [response, setResponse] = useState<Profile[]>();
   const [isAddProfileModalOpen, setIsAddProfileModalOpen] = useState<boolean>(false);
   const [isRemoveProfileModalOpen, setIsRemoveProfileModalOpen] = useState<string>("");
+  const [search, setSearch] = useState("");
   const [errorMessage, setErrorMessage] = useState<string>();
 
   const copyTokenToClipboard = (token: string) => navigator.clipboard.writeText(token)
@@ -115,8 +118,16 @@ const ProfilesPage = () => {
 
 
   return (
-    <div className="p-6 w-full h-full max-w-6xl mx-auto flex flex-col justify-between">
-      <h1 className="text-3xl font-bold mb-6">{locale.admin_page_profiles.title}</h1>
+    <div className="p-2 w-full h-full max-w-6xl mx-auto flex flex-col justify-between">
+      <div className="mb-4 flex flex-wrap items-center gap-3">
+        <h1 className="text-xl font-bold">{locale.admin_page_profiles.title}</h1>
+        <SearchInput
+          label={locale.admin_page_profiles.search}
+          value={search}
+          setValue={setSearch}
+          classNames="ms-auto w-full sm:w-64"
+        />
+      </div>
 
       <div className="overflow-x-auto h-full">
         <ModalTextInput
@@ -141,7 +152,7 @@ const ProfilesPage = () => {
         />
 
         <table className="min-w-full rounded-lg">
-          <thead className=" text-white">
+          <thead className="text-ink-2">
             <tr>
               <th className="px-4 py-2 text-left">{locale.admin_page_profiles.table_header_stream_key}</th>
               <th className="px-4 py-2 text-left">{locale.admin_page_profiles.table_header_is_public}</th>
@@ -151,7 +162,7 @@ const ProfilesPage = () => {
             </tr>
           </thead>
           <tbody>
-            {response?.map((profile, index) => {
+            {response?.filter((profile) => matchesSearch(search, profile.streamKey, profile.motd)).map((profile, index) => {
               return (
                 <tr key={index} className="border-t">
                   <td className="px-4 py-2 font-medium ">
@@ -179,7 +190,7 @@ const ProfilesPage = () => {
                   </td>
                   <td className="px-4 py-2 items-center">
                     <XMarkIcon
-                      className="ml-2 h-6 text-red-700"
+                      className="ml-2 h-6 text-ink"
                       onClick={() => setIsRemoveProfileModalOpen(() => profile.streamKey)}
                     />
                   </td>

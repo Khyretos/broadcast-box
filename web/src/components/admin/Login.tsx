@@ -72,7 +72,7 @@ const Admin = () => {
   }
 
   return (
-    <div className="flex items-center justify-center h-full w-full flex-col">
+    <div className="flex items-center pt-16 w-full flex-col">
       <TextInputDialog<string>
         isSecret={true}
         title={locale.admin_login.login_input_dialog_title}

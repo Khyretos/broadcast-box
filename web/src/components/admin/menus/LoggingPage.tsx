@@ -1,5 +1,7 @@
 import { useContext, useEffect, useState } from "react";
 import { LocaleContext } from "../../../providers/LocaleProvider";
+import SearchInput from "../../shared/SearchInput";
+import { matchesSearch } from "../../../utilities/format";
 import {
   clearAdminToken,
   getAdminAuthorizationHeader,
@@ -9,6 +11,7 @@ import {
 const LoggingPage = () => {
   const { locale } = useContext(LocaleContext)
   const [response, setResponse] = useState<string>()
+  const [search, setSearch] = useState("")
 
   const getLogs = () => {
     fetch(`/api/admin/logging`, {
@@ -34,11 +37,19 @@ const LoggingPage = () => {
   useEffect(() => getLogs(), [])
 
   return (
-    <div className="flex flex-col p-6 w-full max-w-6xl">
-      <h1 className="text-3xl font-bold mb-6">{locale.admin_page_logging.title}</h1>
+    <div className="flex flex-col p-2 w-full max-w-6xl">
+      <div className="mb-4 flex flex-wrap items-center gap-3">
+        <h1 className="text-xl font-bold">{locale.admin_page_logging.title}</h1>
+        <SearchInput
+          label={locale.admin_page_logging.search}
+          value={search}
+          setValue={setSearch}
+          classNames="ms-auto w-full sm:w-64"
+        />
+      </div>
 
-      <div className="flex whitespace-pre-line overflow-y-scroll max-h-250">
-        {response}
+      <div className="whitespace-pre-wrap break-words overflow-y-auto max-h-250 font-mono text-sm">
+        {response?.split('\n').filter((line) => matchesSearch(search, line)).join('\n')}
       </div>
     </div>
   );

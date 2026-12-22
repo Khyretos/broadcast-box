@@ -78,7 +78,7 @@ const VolumeSlider = (props: VolumeSliderProps) => {
 			max={100}
 			value={volume}
 			onChange={(event) => onVolumeChange(parseInt(event.target.value))}
-			className={`h-2 w-18 rounded-lg appearance-none cursor-pointer dark:bg-gray-700`}
+			className={`h-2 w-18 rounded-lg appearance-none cursor-pointer dark:bg-hover`}
 		/>
 
 	</div>

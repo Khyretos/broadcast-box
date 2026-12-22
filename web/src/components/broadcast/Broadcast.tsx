@@ -271,7 +271,7 @@ function BrowserBroadcaster() {
 	}, [hasSignal]);
 
 	return (
-		<div className='flex flex-col container mx-auto gap-2'>
+		<div className='flex flex-col max-w-6xl mx-auto gap-3 px-4 py-4'>
 			{mediaAccessError != null && <PlayerHeader headerType={"Error"}>{getMediaErrorMessage(locale, mediaAccessError)}</PlayerHeader>}
 			{peerConnectionDisconnected && <PlayerHeader headerType={"Error"}>{locale.player_header.connection_disconnected}</PlayerHeader>}
 			{connectFailed && <PlayerHeader headerType={"Error"}>{locale.player_header.connection_failed}</PlayerHeader>}
@@ -290,7 +290,7 @@ function BrowserBroadcaster() {
 					muted
 					controls
 					playsInline
-					className='w-full h-full aspect-video'
+					className='w-full aspect-video rounded-lg bg-black'
 				/>
 			)}
 

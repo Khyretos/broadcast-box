@@ -41,7 +41,7 @@ const useRecentItems = () => {
 };
 
 const SectionTitle = (props: { children: React.ReactNode }) => (
-	<div className="sticky top-0 z-10 bg-gray-900 py-1 text-xs text-gray-400">{props.children}</div>
+	<div className="sticky top-0 z-10 bg-surface py-1 text-xs text-ink-2">{props.children}</div>
 );
 
 const EmoteButton = (props: { emote: Emote; onPick(emote: Emote): void }) => (
@@ -49,7 +49,7 @@ const EmoteButton = (props: { emote: Emote; onPick(emote: Emote): void }) => (
 		type="button"
 		title={`${props.emote.code} (${providerName(props.emote.provider)})`}
 		onClick={() => props.onPick(props.emote)}
-		className="flex h-10 items-center justify-center rounded hover:bg-gray-700"
+		className="flex h-10 items-center justify-center rounded hover:bg-hover"
 	>
 		<img src={props.emote.url} alt={props.emote.code} loading="lazy" className="max-h-8 max-w-10 object-contain" />
 	</button>
@@ -241,15 +241,15 @@ const MediaPicker = (props: MediaPickerProps) => {
 		<div
 			ref={containerRef}
 			style={position}
-			className="fixed z-[90] flex flex-col rounded-md border border-gray-700 bg-gray-900 text-gray-100 shadow-xl"
+			className="fixed z-[90] flex flex-col rounded-md border border-line bg-surface text-ink shadow-xl"
 		>
-			<div className="flex gap-1 border-b border-gray-700 p-1">
+			<div className="flex gap-1 border-b border-line p-1">
 				{tabs.map((value) => (
 					<button
 						type="button"
 						key={value}
 						onClick={() => setTab(value)}
-						className={`flex-1 rounded px-2 py-1 text-xs font-semibold ${tab === value ? "bg-gray-700 text-white" : "text-gray-400 hover:text-gray-200"}`}
+						className={`flex-1 rounded px-2 py-1 text-xs font-semibold ${tab === value ? "bg-pick text-ink" : "text-ink-2 hover:text-ink"}`}
 					>
 						{tabLabel(value)}
 					</button>
@@ -273,14 +273,14 @@ const MediaPicker = (props: MediaPickerProps) => {
 						emotes: locale.chat.emote_search_placeholder,
 						gifs: locale.chat.gif_search_placeholder,
 					})[tab]}
-					className="m-2 h-8 rounded-md border border-gray-700 bg-gray-800 px-2 text-sm text-gray-100 placeholder:text-gray-500 focus:outline-hidden"
+					className="m-2 h-8 rounded-md border border-line bg-input px-2 text-sm text-ink placeholder:text-ink-2 focus:outline-hidden"
 				/>
 			)}
 			{tab === "gifs" && hasGifApis && query && !queryIsLink && !includeApis && (
-				<p className="-mt-1 mb-1 px-2 text-[11px] text-gray-400">{locale.chat.gif_press_enter_search.replace("{providers}", gifApiNames(gifSources.apis))}</p>
+				<p className="-mt-1 mb-1 px-2 text-[11px] text-ink-2">{locale.chat.gif_press_enter_search.replace("{providers}", gifApiNames(gifSources.apis))}</p>
 			)}
 
-			<div style={{ colorScheme: "dark" }} className="min-h-0 flex-1 overflow-y-auto px-2 pb-2">
+			<div className="min-h-0 flex-1 overflow-y-auto px-2 pb-2">
 				{tab === "emoji" && (
 					<>
 						{!query && recent.emojis.length > 0 && (
@@ -288,7 +288,7 @@ const MediaPicker = (props: MediaPickerProps) => {
 								<SectionTitle>🕘 {locale.chat.picker_frequently_used}</SectionTitle>
 								<div className="grid grid-cols-8 gap-0.5">
 									{recent.emojis.slice(0, 16).map((item) => (
-										<button type="button" key={item.emoji} onClick={() => onPick(item)} className="flex h-8 items-center justify-center rounded text-xl hover:bg-gray-700">
+										<button type="button" key={item.emoji} onClick={() => onPick(item)} className="flex h-8 items-center justify-center rounded text-xl hover:bg-hover">
 											{item.emoji}
 										</button>
 									))}
@@ -296,13 +296,13 @@ const MediaPicker = (props: MediaPickerProps) => {
 							</>
 						)}
 
-						{!emojiCategories && <p className="animate-pulse p-2 text-xs text-gray-400">{locale.chat.emotes_searching}</p>}
+						{!emojiCategories && <p className="animate-pulse p-2 text-xs text-ink-2">{locale.chat.emotes_searching}</p>}
 						{emojiCategories && query ? (
 							<>
-								{emojiResults.length === 0 && <p className="p-2 text-xs text-gray-400">{locale.chat.emoji_no_results}</p>}
+								{emojiResults.length === 0 && <p className="p-2 text-xs text-ink-2">{locale.chat.emoji_no_results}</p>}
 								<div className="grid grid-cols-8 gap-0.5 pt-1">
 									{emojiResults.map((item) => (
-										<button type="button" key={item.emoji} title={item.label} onClick={() => onPick({ kind: "emoji", emoji: item.emoji })} className="flex h-8 items-center justify-center rounded text-xl hover:bg-gray-700">
+										<button type="button" key={item.emoji} title={item.label} onClick={() => onPick({ kind: "emoji", emoji: item.emoji })} className="flex h-8 items-center justify-center rounded text-xl hover:bg-hover">
 											{item.emoji}
 										</button>
 									))}
@@ -316,7 +316,7 @@ const MediaPicker = (props: MediaPickerProps) => {
 									<SectionTitle>{category.icon} {category.name}</SectionTitle>
 									<div className="grid grid-cols-8 gap-0.5">
 										{shown.map((item) => (
-											<button type="button" key={item.emoji} title={item.label} onClick={() => onPick({ kind: "emoji", emoji: item.emoji })} className="flex h-8 items-center justify-center rounded text-xl hover:bg-gray-700">
+											<button type="button" key={item.emoji} title={item.label} onClick={() => onPick({ kind: "emoji", emoji: item.emoji })} className="flex h-8 items-center justify-center rounded text-xl hover:bg-hover">
 												{item.emoji}
 											</button>
 										))}
@@ -325,7 +325,7 @@ const MediaPicker = (props: MediaPickerProps) => {
 										<button
 											type="button"
 											onClick={() => setExpandedCategories((current) => ({ ...current, [category.name]: true }))}
-											className="mt-1 w-full rounded py-1 text-xs text-gray-400 hover:bg-gray-800 hover:text-gray-200"
+											className="mt-1 w-full rounded py-1 text-xs text-ink-2 hover:bg-hover hover:text-ink"
 										>
 											+{category.emojis.length - shown.length}
 										</button>
@@ -350,7 +350,7 @@ const MediaPicker = (props: MediaPickerProps) => {
 						{(query ? localEmoteResults.length > 0 : emotes.list.length > 0) && (
 							<SectionTitle>{query ? locale.chat.emotes_matching : locale.chat.emotes_channel}</SectionTitle>
 						)}
-						{!query && emotes.list.length === 0 && <p className="p-2 text-xs text-gray-400">{locale.chat.emotes_search_hint}</p>}
+						{!query && emotes.list.length === 0 && <p className="p-2 text-xs text-ink-2">{locale.chat.emotes_search_hint}</p>}
 						<div className="grid grid-cols-6 gap-1">
 							{(query ? localEmoteResults : emotes.list.slice(0, MAX_EMOTES_SHOWN)).map((emote) => (
 								<EmoteButton key={`${emote.provider}-${emote.url}`} emote={emote} onPick={pickEmote} />
@@ -360,8 +360,8 @@ const MediaPicker = (props: MediaPickerProps) => {
 						{query.length >= 2 && (
 							<>
 								<SectionTitle>{locale.chat.emotes_search_results}</SectionTitle>
-								{remoteResults === undefined && <p className="animate-pulse p-2 text-xs text-gray-400">{locale.chat.emotes_searching}</p>}
-								{remoteResults?.length === 0 && localEmoteResults.length === 0 && <p className="p-2 text-xs text-gray-400">{locale.chat.emoji_no_results}</p>}
+								{remoteResults === undefined && <p className="animate-pulse p-2 text-xs text-ink-2">{locale.chat.emotes_searching}</p>}
+								{remoteResults?.length === 0 && localEmoteResults.length === 0 && <p className="p-2 text-xs text-ink-2">{locale.chat.emoji_no_results}</p>}
 								<div className="grid grid-cols-6 gap-1">
 									{remoteResults?.map((emote) => <EmoteButton key={`${emote.provider}-${emote.url}`} emote={emote} onPick={pickEmote} />)}
 								</div>
@@ -373,7 +373,7 @@ const MediaPicker = (props: MediaPickerProps) => {
 				{tab === "gifs" && (
 					<>
 						{emotes.gifHosts.length === 0 && !hasGifSearch && (
-							<p className="p-2 text-xs text-gray-400">{locale.chat.gifs_disabled}</p>
+							<p className="p-2 text-xs text-ink-2">{locale.chat.gifs_disabled}</p>
 						)}
 
 						{recentGifs.length > 0 && (
@@ -381,7 +381,7 @@ const MediaPicker = (props: MediaPickerProps) => {
 								<SectionTitle>🕘 {locale.chat.picker_frequently_used}</SectionTitle>
 								<div className="grid grid-cols-3 gap-1">
 									{recentGifs.map((item) => (
-										<button type="button" key={item.url} title={item.title} onClick={() => onPick(item)} className="flex h-24 items-center justify-center overflow-hidden rounded bg-gray-800 hover:ring-2 hover:ring-blue-500">
+										<button type="button" key={item.url} title={item.title} onClick={() => onPick(item)} className="flex h-24 items-center justify-center overflow-hidden rounded bg-input hover:ring-2 hover:ring-accent">
 											<img src={item.preview ?? item.url} alt={item.title ?? ""} loading="lazy" className="max-h-24 max-w-full object-contain" />
 										</button>
 									))}
@@ -394,13 +394,13 @@ const MediaPicker = (props: MediaPickerProps) => {
 								{query ? locale.chat.gifs_search_results : locale.chat.gifs_latest.replace("{source}", gifSources.slink.join(", "))}
 							</SectionTitle>
 						)}
-						{isSearchingGifs && <p className="animate-pulse p-2 text-xs text-gray-400">{locale.chat.emotes_searching}</p>}
-						{currentGifResults?.linkError && <p className="p-2 text-xs text-red-300">{linkErrorMessage(currentGifResults.linkError)}</p>}
+						{isSearchingGifs && <p className="animate-pulse p-2 text-xs text-ink-2">{locale.chat.emotes_searching}</p>}
+						{currentGifResults?.linkError && <p className="p-2 text-xs text-ink">{linkErrorMessage(currentGifResults.linkError)}</p>}
 						{currentGifResults?.limited && currentGifResults.limited.length > 0 && (
-							<p className="p-2 text-xs text-yellow-300">{locale.chat.gif_search_limited.replace("{providers}", gifApiNames(currentGifResults.limited))}</p>
+							<p className="p-2 text-xs text-ink">{locale.chat.gif_search_limited.replace("{providers}", gifApiNames(currentGifResults.limited))}</p>
 						)}
 						{currentGifResults && currentGifResults.gifs.length === 0 && recentGifs.length === 0 && (
-							<p className="p-2 text-xs text-gray-400">{locale.chat.emoji_no_results}</p>
+							<p className="p-2 text-xs text-ink-2">{locale.chat.emoji_no_results}</p>
 						)}
 						{currentGifResults && currentGifResults.gifs.length > 0 && (
 							<div className="columns-2 gap-1">
@@ -410,7 +410,7 @@ const MediaPicker = (props: MediaPickerProps) => {
 										key={gif.url}
 										title={`${gif.title ?? ""} (${gif.source})`}
 										onClick={() => onPick({ kind: "gif", url: gif.url, preview: gif.preview, title: gif.title })}
-										className="mb-1 block w-full overflow-hidden rounded bg-gray-800 hover:ring-2 hover:ring-blue-500"
+										className="mb-1 block w-full overflow-hidden rounded bg-input hover:ring-2 hover:ring-accent"
 									>
 										<img
 											src={gif.preview}
@@ -424,7 +424,7 @@ const MediaPicker = (props: MediaPickerProps) => {
 							</div>
 						)}
 						{resultApis.length > 0 && (
-							<p className="mt-1 text-right text-[10px] text-gray-500">{locale.chat.gifs_powered_by.replace("{providers}", resultApis.map(gifApiName).join(" · "))}</p>
+							<p className="mt-1 text-right text-[10px] text-ink-2">{locale.chat.gifs_powered_by.replace("{providers}", resultApis.map(gifApiName).join(" · "))}</p>
 						)}
 
 						{emotes.gifHosts.length > 0 && (
@@ -446,14 +446,14 @@ const MediaPicker = (props: MediaPickerProps) => {
 										setGifError(undefined);
 									}}
 									placeholder={locale.chat.gif_link_placeholder}
-									className="h-8 min-w-0 flex-1 rounded-md border border-gray-700 bg-gray-800 px-2 text-sm text-gray-100 placeholder:text-gray-500 focus:outline-hidden"
+									className="h-8 min-w-0 flex-1 rounded-md border border-line bg-input px-2 text-sm text-ink placeholder:text-ink-2 focus:outline-hidden"
 								/>
-								<button type="submit" disabled={isResolvingLink} className="rounded-md bg-blue-600 px-3 text-xs font-semibold hover:bg-blue-500 disabled:animate-pulse">
+								<button type="submit" disabled={isResolvingLink} className="kk-btn kk-solid rounded-md bg-accent text-on-accent px-3 text-xs font-semibold hover:bg-accent-hover disabled:animate-pulse">
 									{locale.chat.gif_add}
 								</button>
 							</form>
 						)}
-						{gifError && <p className="mt-1 text-xs text-red-300">{linkErrorMessage(gifError)}</p>}
+						{gifError && <p className="mt-1 text-xs text-ink">{linkErrorMessage(gifError)}</p>}
 					</>
 				)}
 			</div>

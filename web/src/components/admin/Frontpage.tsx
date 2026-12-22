@@ -20,27 +20,27 @@ const AdminFrontpage = () => {
   };
 
   return (
-    <div className="flex items-center h-full w-full flex-col justify-between">
-      <h2 className="text-4xl mb-2">{locale.admin_page.title}</h2>
+    <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-6">
+      <h2 className="text-xl font-bold">{locale.admin_page.title}</h2>
 
-      <div className="flex flex-row w-full h-full space-x-2">
-        <div className="flex-1 space-x-2">
+      <div className="flex w-full flex-col gap-4 md:flex-row">
+        <div className="md:w-56">
           <Card title={locale.admin_page.menu_settings}>
-            <div className="flex flex-col h-full p-2 space-y-2">
-              <Button title={locale.admin_page.menu_status} stretch onClick={() => onChangeMenu("Status")} />
-              <Button title={locale.admin_page.menu_profiles} stretch onClick={() => onChangeMenu("Profiles")} />
+            <div className="flex flex-col gap-2">
+              <Button title={locale.admin_page.menu_status} stretch color={currentMenu === "Status" ? "Accept" : undefined} onClick={() => onChangeMenu("Status")} />
+              <Button title={locale.admin_page.menu_profiles} stretch color={currentMenu === "Profiles" ? "Accept" : undefined} onClick={() => onChangeMenu("Profiles")} />
               <Button title={locale.admin_page.menu_api} stretch onClick={() => onChangeMenu("API")} isDisabled />
-              <Button title={locale.admin_page.menu_logging} stretch onClick={() => onChangeMenu("Logging")} />
+              <Button title={locale.admin_page.menu_logging} stretch color={currentMenu === "Logging" ? "Accept" : undefined} onClick={() => onChangeMenu("Logging")} />
             </div>
 
-            <div className="flex flex-col p-2 space-y-2">
+            <div className="flex flex-col gap-2">
               <Button title={locale.admin_page.menu_settings} stretch onClick={() => onChangeMenu("Settings")} isDisabled />
               <Button title={locale.admin_page.menu_logout} stretch onClick={logout} />
             </div>
           </Card>
         </div>
 
-        <div className={"flex-3"}>
+        <div className="min-w-0 flex-1">
           <Card>
             {currentMenu === "Status" && <StatusPage />}
             {currentMenu === "Profiles" && <ProfilesPage />}

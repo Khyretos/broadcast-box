@@ -48,7 +48,7 @@ export default function ModalTextInput<T extends string | number>(
 				}}
 			/>
 			<div
-				className="relative p-4 rounded-lg shadow-lg w-1/2 max-w-md bg-gray-800"
+				className="relative p-4 rounded-lg shadow-lg w-[calc(100%-2rem)] max-w-md bg-surface"
 				onClick={(e) => e.stopPropagation()}
 			>
 				<h2 className="text-lg font-semibold">{props.title}</h2>
@@ -65,7 +65,7 @@ export default function ModalTextInput<T extends string | number>(
 
 				{/*Input*/}
 				<input
-					className="mb-6 appearance-none border w-full py-2 px-3 leading-tight focus:outline-hidden focus:shadow-outline bg-gray-700 border-gray-700 text-white rounded-sm shadow-md placeholder-gray-200"
+					className="mb-4 w-full rounded-lg border border-line-2 bg-input px-3 py-2.5 text-ink placeholder:text-ink-2"
 					type="text"
 					ref={valueRef!}
 					placeholder={props.placeholder}
@@ -82,7 +82,7 @@ export default function ModalTextInput<T extends string | number>(
 				<div className="flex flex-row justify-items-stretch gap-2">
 					{props.onAccept !== null && (
 						<button
-							className="bg-green-700 text-white px-4 py-2 rounded"
+							className="kk-btn kk-solid rounded-lg bg-accent px-4 py-2 font-semibold text-on-accent hover:bg-accent-hover"
 							onClick={() => props.onAccept?.(valueRef.current?.value as T)}
 						>
 							{locale.shared_component_text_input_modal.button_accept}
@@ -93,9 +93,9 @@ export default function ModalTextInput<T extends string | number>(
 							props.onDeny?.();
 							props.onClose?.();
 						}}
-						className="bg-blue-900 hover:bg-blue-700 text-white px-4 py-2 rounded"
+						className="kk-plain rounded-lg border border-line-2 px-4 py-2 font-semibold hover:bg-hover"
 					>
-						Close
+						{locale.shared_component_text_input_modal.button_close}
 					</button>
 				</div>
 			</div>

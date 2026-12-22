@@ -29,15 +29,15 @@ const ClipItem = memo(function ClipItem(props: { clip: Clip; isExpanded: boolean
 	};
 
 	return (
-		<div className="bg-gray-900/40 p-2">
+		<div className="bg-surface p-2">
 			<button onClick={onToggle} className="w-full text-left">
 				<div className="flex items-center justify-between gap-2">
 					<span className="truncate text-sm font-semibold">{clip.title}</span>
-					<span className="shrink-0 rounded bg-gray-800 px-1.5 font-mono text-xs text-gray-300">
+					<span className="shrink-0 rounded bg-input px-1.5 font-mono text-xs text-ink-2">
 						{formatClipTime(clip.durationSeconds)}
 					</span>
 				</div>
-				<div className="text-xs text-gray-400">
+				<div className="text-xs text-ink-2">
 					{createdAt.toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
 					{clip.height ? ` · ${clip.height}p` : ""}
 				</div>
@@ -45,18 +45,18 @@ const ClipItem = memo(function ClipItem(props: { clip: Clip; isExpanded: boolean
 
 			{isExpanded && (
 				<div className="mt-2 flex flex-col gap-2">
-					<video className="aspect-video w-full rounded bg-gray-950" src={clipVideoUrl(clip)} controls autoPlay playsInline />
+					<video className="aspect-video w-full rounded bg-black" src={clipVideoUrl(clip)} controls autoPlay playsInline />
 					<div className="flex gap-1 text-xs">
-						<a href={clipVideoUrl(clip, true)} className="flex items-center gap-1 rounded bg-gray-800 px-2 py-1 hover:bg-gray-700">
+						<a href={clipVideoUrl(clip, true)} className="flex items-center gap-1 rounded bg-input px-2 py-1 hover:bg-hover">
 							<ArrowDownTrayIcon className="h-4 w-4" />
 							{locale.clips.button_download}
 						</a>
-						<button onClick={() => void copyLink()} className="flex items-center gap-1 rounded bg-gray-800 px-2 py-1 hover:bg-gray-700">
+						<button onClick={() => void copyLink()} className="flex items-center gap-1 rounded bg-input px-2 py-1 hover:bg-hover">
 							<LinkIcon className="h-4 w-4" />
 							{isCopied ? locale.clips.link_copied : locale.clips.button_copy_link}
 						</button>
 						{canDeleteClips() && (
-							<button onClick={() => void remove()} className="ml-auto flex items-center gap-1 rounded bg-red-900/60 px-2 py-1 hover:bg-red-800">
+							<button onClick={() => void remove()} className="ml-auto flex items-center gap-1 rounded border border-fail px-2 py-1 hover:bg-hover">
 								<TrashIcon className="h-4 w-4" />
 								{locale.clips.button_delete}
 							</button>
@@ -95,19 +95,19 @@ const ClipsPanel = (props: ClipsPanelProps) => {
 	}, [refresh, streamKey]);
 
 	return (
-		<div className={`flex flex-col overflow-hidden rounded-md border border-gray-700 bg-slate-900 text-gray-100 ${className}`}>
-			<div className="flex items-center justify-between border-b border-gray-700 bg-gray-900/70 px-3 py-2">
+		<div className={`flex flex-col overflow-hidden rounded-md border border-line bg-surface text-ink ${className}`}>
+			<div className="flex items-center justify-between border-b border-line bg-panel-2 px-3 py-2">
 				<div className="flex items-center gap-2 text-sm font-semibold">
 					<FilmIcon className="h-4 w-4" />
 					<span>{locale.clips.title}</span>
 				</div>
-				{clips && <span className="text-xs text-gray-400">{clips.length}</span>}
+				{clips && <span className="text-xs text-ink-2">{clips.length}</span>}
 			</div>
 
-			<div style={{ colorScheme: "dark" }} className="min-h-0 flex-1 space-y-px overflow-y-auto">
-				{error && <div className="p-3 text-xs text-red-300">{locale.clips.error_loading}</div>}
-				{!error && clips === undefined && <div className="p-3 text-xs text-gray-400">{locale.clips.loading}</div>}
-				{clips?.length === 0 && <div className="p-3 text-xs text-gray-400">{locale.clips.no_clips_yet}</div>}
+			<div className="min-h-0 flex-1 space-y-px overflow-y-auto">
+				{error && <div className="p-3 text-xs text-ink">{locale.clips.error_loading}</div>}
+				{!error && clips === undefined && <div className="p-3 text-xs text-ink-2">{locale.clips.loading}</div>}
+				{clips?.length === 0 && <div className="p-3 text-xs text-ink-2">{locale.clips.no_clips_yet}</div>}
 				{clips?.map((clip) => (
 					<ClipItem
 						key={clip.id}

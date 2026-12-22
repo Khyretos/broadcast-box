@@ -56,6 +56,28 @@ interface StatusProviderProps {
 
 const STATUS_POLL_INTERVAL_MS = 5000;
 
+// How far back the bitrate charts look
+export const BITRATE_WINDOW_MS = 10 * 60 * 1000;
+
+export interface BitrateSample {
+	time: number;
+	bytesPerSecond: number;
+}
+
+type BitrateHistory = Record<string, BitrateSample[]>;
+
+// Streams that are no longer live are left out, so their history goes too
+const addBitrateSamples = (history: BitrateHistory, result: StatusResult[], time: number): BitrateHistory => {
+	const next: BitrateHistory = {};
+	for (const status of result) {
+		next[status.streamKey] = [
+			...(history[status.streamKey] ?? []).filter((sample) => time - sample.time <= BITRATE_WINDOW_MS),
+			{ time, bytesPerSecond: status.videoTracks.reduce((sum, track) => sum + track.bitrate, 0) },
+		];
+	}
+	return next;
+};
+
 class FetchError extends Error {
 	status: number;
 
@@ -64,6 +86,13 @@ class FetchError extends Error {
 		this.status = status;
 	}
 }
+
+const countVideoPackets = (result: StatusResult[]) => new Map(result.map((status) =>
+	[status.streamKey, status.videoTracks.reduce((sum, track) => sum + track.packetsReceived, 0)]));
+
+// A stream seen for the first time counts as moving once it has sent anything
+const streamsWithNewPackets = (before: Map<string, number>, after: Map<string, number>): ReadonlySet<string> =>
+	new Set([...after].filter(([streamKey, packets]) => packets !== (before.get(streamKey) ?? 0)).map(([streamKey]) => streamKey));
 
 const fetchStatus = (
 	onSuccess?: (statusResults: StatusResult[]) => void,
@@ -88,6 +117,10 @@ const fetchStatus = (
 
 interface StatusProviderContextProps {
 	activeStreamsStatus: StatusResult[] | undefined
+	bitrateHistory: BitrateHistory
+	// Streams that really send video right now; only these move on the page
+	movingStreams: ReadonlySet<string>
+	isStatusDisabled: boolean
 	currentStreamStatus: StreamStatus | undefined,
 	refreshStatus: () => void
 	subscribe: () => void
@@ -98,6 +131,9 @@ interface StatusProviderContextProps {
 
 export const StatusContext = React.createContext<StatusProviderContextProps>({
 	activeStreamsStatus: undefined,
+	bitrateHistory: {},
+	movingStreams: new Set(),
+	isStatusDisabled: false,
 	currentStreamStatus: undefined,
 	refreshStatus: () => { },
 	subscribe: () => { },
@@ -107,17 +143,30 @@ export const StatusContext = React.createContext<StatusProviderContextProps>({
 
 export function StatusProvider(props: StatusProviderProps) {
 	const [streamStatus, setStreamStatus] = useState<StatusResult[] | undefined>(undefined)
+	const [bitrateHistory, setBitrateHistory] = useState<BitrateHistory>({})
+	const [movingStreams, setMovingStreams] = useState<ReadonlySet<string>>(new Set())
+	const packetCounts = useRef<Map<string, number>>(new Map())
+	const [isStatusDisabled, setIsStatusDisabled] = useState(false)
 	const [currentStreamStatus, setCurrentStreamStatusState] = useState<StreamStatus | undefined>(undefined)
 	const intervalRef = useRef<number | undefined>(undefined)
 	const subscribers = useRef<number>(0)
 
 	const fetchStatusResultHandler = useCallback((result: StatusResult[]) => {
 		setStreamStatus(() => result);
+		setIsStatusDisabled(false);
+		// The server keeps the last bitrate of a stream that hangs, so look at whether packets still come in
+		const counts = countVideoPackets(result);
+		setMovingStreams(streamsWithNewPackets(packetCounts.current, counts));
+		packetCounts.current = counts;
+		const now = Date.now();
+		setBitrateHistory((history) => addBitrateSamples(history, result, now));
 	}, [])
 
 	const fetchStatusErrorHandler = useCallback((error: FetchError) => {
+		setMovingStreams(new Set());
 		if (error.status === 503) {
 			setStreamStatus(() => undefined);
+			setIsStatusDisabled(true);
 		}
 	}, [])
 
@@ -132,6 +181,8 @@ export function StatusProvider(props: StatusProviderProps) {
 	const stopFetching = useCallback(() => {
 		clearInterval(intervalRef.current)
 		intervalRef.current = undefined
+		packetCounts.current = new Map()
+		setMovingStreams(new Set())
 	}, [])
 
 	const startFetching = useCallback(() => {
@@ -164,14 +215,21 @@ export function StatusProvider(props: StatusProviderProps) {
 
 	useEffect(() => stopFetching, [stopFetching])
 
+	useEffect(() => {
+		document.documentElement.toggleAttribute('data-busy', movingStreams.size > 0)
+	}, [movingStreams])
+
 	const state = useMemo<StatusProviderContextProps>(() => ({
 		activeStreamsStatus: streamStatus,
+		bitrateHistory: bitrateHistory,
+		movingStreams: movingStreams,
+		isStatusDisabled: isStatusDisabled,
 		currentStreamStatus: currentStreamStatus,
 		refreshStatus: refreshStatusContext,
 		subscribe: subscribe,
 		unsubscribe: unsubscribe,
 		setCurrentStreamStatus: setCurrentStreamStatus
-	}), [currentStreamStatus, refreshStatusContext, setCurrentStreamStatus, streamStatus, subscribe, unsubscribe]);
+	}), [bitrateHistory, movingStreams, currentStreamStatus, isStatusDisabled, refreshStatusContext, setCurrentStreamStatus, streamStatus, subscribe, unsubscribe]);
 
 	return (
 		<StatusContext.Provider value={state}>

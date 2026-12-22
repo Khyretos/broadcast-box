@@ -3,8 +3,7 @@ export type localeTypes = "en" | "da"
 export interface localeInterface {
   locale: localeTypes,
   frontpage: {
-    welcome: string,
-    welcome_subtitle: string,
+    watch_or_stream: string,
 
     toggle_watch: string,
     toggle_stream: string,
@@ -14,42 +13,67 @@ export interface localeInterface {
     stream_input_placeholder_join: string,
 
     stream_button_stream_start: string,
-    stream_button_stream_join: string
+    stream_button_stream_join: string,
   },
 
   available_streams: {
     title: string,
-    stream_join_message: string
-    no_streams_message: string
+    no_streams_message: string,
+    search: string,
+    no_match: string,
+    status_disabled: string,
+    viewers: string,
+    loading: string,
+  },
+
+  navigation: {
+    streams: string,
+    statistics: string,
+    language: string,
+    theme: string,
+    theme_auto: string,
+    theme_kompas_light: string,
+    theme_kompas_dark: string,
+    theme_light: string,
+    theme_dark: string,
   },
 
   statistics: {
     title: string,
     no_statistics_available: string,
     no_sessions: string,
+    search: string,
+    no_match: string,
 
-    whep_sessions: string,
+    filter_all: string,
+    filter_watched: string,
+    filter_loss: string,
+
+    live: string,
+    uptime: string,
+    viewers: string,
+    incoming: string,
+    outgoing: string,
+    loss: string,
+    last_key_frame: string,
+    ago: string,
+    incoming_chart: string,
+    collecting: string,
 
     video: string,
-    video_tracks: string,
-    video_track_not_available: string,
-    video_bitrate: string,
-    video_bitrate_total_out: string,
-
     audio: string,
-    audio_tracks: string,
-    audio_track_not_available: string,
+    tracks: string,
+    track: string,
+    no_tracks: string,
 
     button_watch_stream: string,
 
-    rid: string,
+    viewer: string,
     layer: string,
+    bitrate: string,
     packets_received: string,
     packets_dropped: string,
     packets_written: string,
-    last_key_frame: string
-    timestamp: string
-    sequence_number: string
   },
 
   player_header: {
@@ -111,6 +135,7 @@ export interface localeInterface {
 
   shared_component_text_input_modal: {
     button_accept: string;
+    button_close: string;
   },
 
   shared_component_card: {
@@ -146,6 +171,7 @@ export interface localeInterface {
   },
 
   admin_page_logging: {
+    search: string,
     title: string,
 
     table_header_setting_name: string,
@@ -153,6 +179,7 @@ export interface localeInterface {
   },
 
   admin_page_profiles: {
+    search: string,
     title: string,
 
     add_profile_modal_title: string,
@@ -174,6 +201,7 @@ export interface localeInterface {
   },
 
   admin_page_status_page: {
+    search: string,
     title: string,
 
     table_header_stream_key: string,

@@ -36,7 +36,7 @@ const AudioLayerSelectorComponent = (props: QualityComponentProps) => {
 	return (
 		<div className="h-full flex">
 			<MusicalNoteIcon
-				className={props.hasPacketLoss ? "text-orange-600" : ""}
+				className={props.hasPacketLoss ? "text-ink" : ""}
 				onClick={() => setIsOpen((prev) => props.layers.length <= 1 ? false : !prev)} />
 
 			{isOpen && (
@@ -56,12 +56,12 @@ const AudioLayerSelectorComponent = (props: QualityComponentProps) => {
 				leading-tight
 				focus:outline-hidden
 				focus:shadow-outline
-				bg-gray-700
-				border-gray-700
-				text-white
+				bg-hover
+				border-line
+				text-ink
 				rounded-sm
 				shadow-md
-				placeholder-gray-200">
+				placeholder:text-ink-2">
 					{
 						layerList
 					}
