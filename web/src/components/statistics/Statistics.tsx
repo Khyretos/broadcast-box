@@ -85,7 +85,7 @@ const Statistics = () => {
               type="button"
               aria-pressed={filter === name}
               onClick={() => setFilter(name)}
-              className={`h-10 rounded-lg border px-3 font-medium ${filter === name ? "border-mark bg-pick" : "border-line-2 hover:bg-hover"}`}
+              className={`kk-plain h-10 rounded-lg border px-3 font-medium ${filter === name ? "border-mark bg-pick" : "border-line-2 hover:bg-hover"}`}
             >
               {filterNames[name]} <span className="tabular-nums">{found.filter(filters[name]).length}</span>
             </button>

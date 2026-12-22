@@ -337,7 +337,7 @@ const ChatComposer = memo(function ChatComposer(props: ChatComposerProps) {
 				<button
 					type="submit"
 					disabled={!canSend}
-					className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-accent text-on-accent disabled:cursor-not-allowed disabled:bg-hover disabled:text-ink-2"
+					className="kk-btn kk-solid inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-accent text-on-accent disabled:cursor-not-allowed disabled:bg-hover disabled:text-ink-2"
 					title={locale.button_send_title}
 				>
 					<PaperAirplaneIcon className="h-5 w-5" />

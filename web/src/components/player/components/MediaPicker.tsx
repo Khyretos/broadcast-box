@@ -448,7 +448,7 @@ const MediaPicker = (props: MediaPickerProps) => {
 									placeholder={locale.chat.gif_link_placeholder}
 									className="h-8 min-w-0 flex-1 rounded-md border border-line bg-input px-2 text-sm text-ink placeholder:text-ink-2 focus:outline-hidden"
 								/>
-								<button type="submit" disabled={isResolvingLink} className="rounded-md bg-accent text-on-accent px-3 text-xs font-semibold hover:bg-accent-hover disabled:animate-pulse">
+								<button type="submit" disabled={isResolvingLink} className="kk-btn kk-solid rounded-md bg-accent text-on-accent px-3 text-xs font-semibold hover:bg-accent-hover disabled:animate-pulse">
 									{locale.chat.gif_add}
 								</button>
 							</form>

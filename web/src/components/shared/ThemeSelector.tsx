@@ -30,11 +30,11 @@ export default function ThemeSelector() {
         </svg>
       }
       options={[
-        { id: "auto", name: locale.navigation.theme_auto, icon: swatch("#f4eefc", "#0c0917") },
-        { id: "kompas-light", name: locale.navigation.theme_kompas_light, icon: swatch("#f4eefc", "#f3941f") },
-        { id: "kompas-dark", name: locale.navigation.theme_kompas_dark, icon: swatch("#0c0917", "#bf4eff") },
+        { id: "auto", name: locale.navigation.theme_auto, icon: swatch("#5c398e", "#f3941f") },
+        { id: "kompas-light", name: locale.navigation.theme_kompas_light, icon: swatch("#f2eff6", "#5c398e") },
+        { id: "kompas-dark", name: locale.navigation.theme_kompas_dark, icon: swatch("#0c0917", "#f3941f") },
         { id: "light", name: locale.navigation.theme_light, icon: swatch("#ffffff", "#5c398e") },
-        { id: "dark", name: locale.navigation.theme_dark, icon: swatch("#000000", "#5c398e") },
+        { id: "dark", name: locale.navigation.theme_dark, icon: swatch("#1d1d1b", "#f3941f") },
       ]}
       selected={selected}
       onSelect={(theme) => {

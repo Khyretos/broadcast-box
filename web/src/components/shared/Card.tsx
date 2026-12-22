@@ -32,7 +32,7 @@ export default function Card(props: Props) {
 					<div className="flex flex-row justify-items-stretch gap-4 ">
 						{props.onAccept !== null && (
 							<button
-								className="rounded-lg bg-accent px-4 py-2 font-semibold text-on-accent hover:bg-accent-hover"
+								className="kk-btn kk-solid rounded-lg bg-accent px-4 py-2 font-semibold text-on-accent hover:bg-accent-hover"
 								onClick={() => props.onAccept?.()}
 							>
 								{locale.shared_component_card.button_accept}

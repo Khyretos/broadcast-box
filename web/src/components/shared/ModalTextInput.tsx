@@ -82,7 +82,7 @@ export default function ModalTextInput<T extends string | number>(
 				<div className="flex flex-row justify-items-stretch gap-2">
 					{props.onAccept !== null && (
 						<button
-							className="rounded-lg bg-accent px-4 py-2 font-semibold text-on-accent hover:bg-accent-hover"
+							className="kk-btn kk-solid rounded-lg bg-accent px-4 py-2 font-semibold text-on-accent hover:bg-accent-hover"
 							onClick={() => props.onAccept?.(valueRef.current?.value as T)}
 						>
 							{locale.shared_component_text_input_modal.button_accept}
@@ -93,7 +93,7 @@ export default function ModalTextInput<T extends string | number>(
 							props.onDeny?.();
 							props.onClose?.();
 						}}
-						className="rounded-lg border border-line-2 px-4 py-2 font-semibold hover:bg-hover"
+						className="kk-plain rounded-lg border border-line-2 px-4 py-2 font-semibold hover:bg-hover"
 					>
 						{locale.shared_component_text_input_modal.button_close}
 					</button>

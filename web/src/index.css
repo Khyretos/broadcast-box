@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './kk-theme.css';
+@import './kk-fx.css';
 @import './kk-tool.css';
 
 @font-face {
@@ -29,13 +30,13 @@
 .on-video {
 	color-scheme: dark;
 	color: var(--kk-white);
-	--surface: var(--kk-plum);
-	--input: var(--kk-plum);
-	--hover: var(--kk-plum-2);
-	--line: color-mix(in srgb, var(--kk-lilac) 45%, transparent);
+	--surface: var(--kk-night-2);
+	--input: var(--kk-night-2);
+	--hover: var(--kk-night-3);
+	--line: color-mix(in srgb, var(--kk-white) 34%, transparent);
 	--line-2: var(--line);
 	--ink: var(--kk-white);
-	--ink-2: var(--kk-text-2-dark);
+	--ink-2: color-mix(in srgb, var(--kk-white) 80%, var(--kk-night));
 	--focus: var(--kk-orange);
 }
 

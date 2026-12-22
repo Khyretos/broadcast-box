@@ -190,7 +190,7 @@ const ClipEditor = (props: ClipEditorProps) => {
 							<a href={clipVideoUrl(state.clip, true)} className="rounded-md bg-hover px-3 py-2 text-sm hover:bg-hover">
 								{locale.clips.button_download}
 							</a>
-							<button onClick={onClose} className="rounded-md bg-accent text-on-accent px-3 py-2 text-sm hover:bg-accent-hover">
+							<button onClick={onClose} className="kk-btn kk-solid rounded-md bg-accent text-on-accent px-3 py-2 text-sm hover:bg-accent-hover">
 								{locale.clips.editor_close}
 							</button>
 						</div>

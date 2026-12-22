@@ -70,7 +70,7 @@ const AvailableStreams = (props: AvailableStreamsProps) => {
             <button
               type="button"
               onClick={() => onStreamClick(status.streamKey)}
-              className={`flex w-full items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-start hover:border-mark hover:bg-hover ${movingStreams.has(status.streamKey) ? "kk-run" : ""}`}
+              className={`kk-tile flex w-full items-center gap-3 rounded-xl border border-line bg-surface px-4 py-3 text-start ${movingStreams.has(status.streamKey) ? "kk-run" : ""}`}
             >
               <span className={`h-2.5 w-2.5 shrink-0 rounded-full bg-live ${movingStreams.has(status.streamKey) ? "kk-pulse" : ""}`} />
               <span className="min-w-0 flex-1">

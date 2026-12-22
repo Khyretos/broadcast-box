@@ -1,9 +1,9 @@
 import { getIcon, IconType } from "./Icons";
 
 const colorMapping = {
-  Accept: "bg-accent text-on-accent hover:bg-accent-hover",
-  Deny: "border border-fail text-ink hover:bg-hover",
-  Default: "border border-line-2 text-ink hover:bg-hover",
+  Accept: "kk-btn kk-solid bg-accent text-on-accent hover:bg-accent-hover",
+  Deny: "kk-plain border border-fail text-ink hover:bg-hover",
+  Default: "kk-plain border border-line-2 text-ink hover:bg-hover",
 }
 
 interface Props {
