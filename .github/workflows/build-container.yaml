@@ -18,6 +18,9 @@ jobs:
     # On a fork without registry secrets: build amd64 only, push nothing.
     env:
       CAN_PUSH: ${{ secrets.DOCKERHUB_USERNAME != '' }}
+      # Keep the event data (names, e-mail) out of the public log
+      BUILDX_METADATA_PROVENANCE: disabled
+      DOCKER_BUILD_SUMMARY: 'false'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
