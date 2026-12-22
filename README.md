@@ -1,3 +1,14 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/branding/banner-dark.png">
+    <img src="docs/branding/banner-light.png" alt="BroadcastBox: Live, with hardly any delay." width="100%">
+  </picture>
+</p>
+
+Our BroadcastBox streams live video to the browser with very little delay, and reconnects by itself.
+
+> **Our own version.** Kreative Kompas maintains this version of [Broadcast Box](https://github.com/Glimesh/broadcast-box) by Glimesh. All credit for the original goes to its makers.
+
 # Broadcast Box
 
 [![License][license-image]][license-url]
