@@ -112,7 +112,8 @@ const fetchStatus = (
 		}
 		return result.json()
 	})
-		.then((result: StatusResult[]) => onSuccess?.(result))
+		// The server says null when nobody is live
+		.then((result: StatusResult[] | null) => onSuccess?.(result ?? []))
 		.catch((err: FetchError) => onError?.(err));
 
 interface StatusProviderContextProps {
