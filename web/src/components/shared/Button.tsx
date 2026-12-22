@@ -1,22 +1,9 @@
 import { getIcon, IconType } from "./Icons";
 
 const colorMapping = {
-  Accept: {
-    base: "bg-green-700",
-    hover: "hover:bg-green-500",
-  },
-  Deny: {
-    base: "bg-red-900",
-    hover: "hover:bg-red-800",
-  },
-  Default: {
-    base: "bg-blue-700",
-    hover: "hover:bg-blue-500",
-  },
-  Disabled: {
-    base: "bg-gray-600",
-    hover: "hover:bg-gray-600",
-  }
+  Accept: "bg-accent text-on-accent hover:bg-accent-hover",
+  Deny: "border border-fail text-ink hover:bg-hover",
+  Default: "border border-line-2 text-ink hover:bg-hover",
 }
 
 interface Props {
@@ -36,15 +23,12 @@ interface Props {
 
 export default function Button(props: Props) {
 
-  const color = props.isDisabled ? colorMapping.Disabled
-    : props.color === "Accept" ? colorMapping.Accept
-      : props.color === "Deny" ? colorMapping.Deny
-        : colorMapping.Default;
-
   return (
     <button
-      className={`flex text-white font-medium px-4 py-2 rounded ${props.center === true ? "justify-center" : ""} ${props.stretch ? "w-full" : "w-fit"} ${color.base} ${color.hover} ${props.classNames}`}
-      onClick={!props.isDisabled ? props.onClick : undefined}
+      type="button"
+      disabled={props.isDisabled}
+      className={`flex items-center font-semibold px-4 py-2 rounded-lg disabled:opacity-50 ${props.center === true ? "justify-center" : ""} ${props.stretch ? "w-full" : "w-fit"} ${colorMapping[props.color ?? "Default"]} ${props.classNames ?? ""}`}
+      onClick={props.onClick}
     >
       {props.iconLeft && (
         <div className="mr-2">
@@ -53,12 +37,12 @@ export default function Button(props: Props) {
       )}
 
       <div className="flex flex-col">
-        <div className="font-bold">
+        <div>
           {props.title}
         </div>
-        <div className="font-light">
+        {props.subTitle && <div className="font-normal">
           {props.subTitle}
-        </div>
+        </div>}
       </div>
 
       {props.iconRight && (

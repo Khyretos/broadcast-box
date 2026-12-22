@@ -1,5 +1,7 @@
 import { useCallback, useContext, useEffect, useState } from "react";
 import { LocaleContext } from "../../../providers/LocaleProvider";
+import SearchInput from "../../shared/SearchInput";
+import { matchesSearch } from "../../../utilities/format";
 import {
   clearAdminToken,
   getAdminAuthorizationHeader,
@@ -9,6 +11,7 @@ import {
 const StatusPage = () => {
   const { locale } = useContext(LocaleContext)
   const [response, setResponse] = useState<StatusResult[]>()
+  const [search, setSearch] = useState("")
   const statusRefreshIntervalMs = 5000
 
   const refreshStatus = useCallback(() => {
@@ -39,12 +42,20 @@ const StatusPage = () => {
   }, [refreshStatus, statusRefreshIntervalMs])
 
   return (
-    <div className="p-6 w-full max-w-6xl mx-auto">
-      <h1 className="text-3xl font-bold mb-6">{locale.admin_page_status_page.title}</h1>
+    <div className="p-2 w-full max-w-6xl mx-auto">
+      <div className="mb-4 flex flex-wrap items-center gap-3">
+        <h1 className="text-xl font-bold">{locale.admin_page_status_page.title}</h1>
+        <SearchInput
+          label={locale.admin_page_status_page.search}
+          value={search}
+          setValue={setSearch}
+          classNames="ms-auto w-full sm:w-64"
+        />
+      </div>
 
       <div className="overflow-x-auto">
-        <table className="min-w-full rounded-lg shadow">
-          <thead className="text-white">
+        <table className="min-w-full rounded-lg">
+          <thead className="text-ink-2">
             <tr>
               <th className="px-4 py-2 text-left">{locale.admin_page_status_page.table_header_stream_key}</th>
               <th className="px-4 py-2 text-left">{locale.admin_page_status_page.table_header_is_public}</th>
@@ -55,7 +66,7 @@ const StatusPage = () => {
             </tr>
           </thead>
           <tbody>
-            {response?.sort().map((status, index) => {
+            {response?.filter((status) => matchesSearch(search, status.streamKey)).map((status, index) => {
               const totalVideoPackets = status.videoTracks.reduce(
                 (sum, track) => sum + track.packetsReceived,
                 0

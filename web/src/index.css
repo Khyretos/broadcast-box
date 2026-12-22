@@ -1,34 +1,143 @@
 @import 'tailwindcss';
+@import './kk-theme.css';
+
+@font-face {
+	font-family: 'Inter';
+	src: url('./fonts/inter-ext.woff2') format('woff2');
+	font-weight: 100 900;
+	font-display: swap;
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2C60-2C7F;
+}
+
+@font-face {
+	font-family: 'Inter';
+	src: url('./fonts/inter.woff2') format('woff2');
+	font-weight: 100 900;
+	font-display: swap;
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212, U+2215;
+}
+
+@font-face {
+	font-family: 'JetBrains Mono';
+	src: url('./fonts/jetbrains-mono.woff2') format('woff2');
+	font-weight: 100 800;
+	font-display: swap;
+}
+
+/* What this app needs on top of kk-theme.css. The --s-* colours stand for a state:
+   use them for dots, borders and lines, never for text. */
+:root,
+:root[data-kk='kompas-dark'] {
+	--panel-2: #241935;
+	--input: #120c1d;
+	--hover: #2d2042;
+	--line-2: #604c86;
+	--s-live: #35c98a;
+	--s-wait: #e08513;
+	--s-fail: #e0405e;
+	--s-data: #8d5fe0;
+}
+
+:root[data-kk='kompas-light'] {
+	--panel-2: #f8f4fd;
+	--input: #ffffff;
+	--hover: #efe6fa;
+	--line-2: #a78fca;
+	--s-live: #17895b;
+	--s-wait: #d97706;
+	--s-fail: #c62848;
+	--s-data: #6f42b5;
+}
+
+:root[data-kk='dark'] {
+	--field: #4a4a54;
+	--panel-2: #28282d;
+	--input: #161619;
+	--hover: #303036;
+	--line-2: #5b5b64;
+	--s-live: #35c98a;
+	--s-wait: #d98a1f;
+	--s-fail: #e0454f;
+	--s-data: #3f83f0;
+}
+
+:root[data-kk='light'] {
+	--bg: #f4f4f5;
+	--panel-2: #f7f7f8;
+	--input: #ffffff;
+	--hover: #ededf0;
+	--line-2: #a9a9b2;
+	--s-live: #17895b;
+	--s-wait: #d97706;
+	--s-fail: #c62838;
+	--s-data: #2563d9;
+}
+
+/* Controls that lie on the video stay dark in every theme */
+.on-video {
+	color-scheme: dark;
+	color: #ffffff;
+	--surface: #18181b;
+	--input: #18181b;
+	--hover: #3a3a41;
+	--line: #55555d;
+	--line-2: #77777f;
+	--ink: #ffffff;
+	--ink-2: #d6d6dc;
+	--focus: #ffffff;
+}
+
+/* bg-surface, text-ink-2, border-line and so on. "inline" keeps the variable in the
+   utility, so .on-video can change it for one part of the page. */
+@theme inline {
+	--font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+
+	--color-page: var(--bg);
+	--color-surface: var(--surface);
+	--color-panel-2: var(--panel-2);
+	--color-input: var(--input);
+	--color-hover: var(--hover);
+	--color-line: var(--line);
+	--color-line-2: var(--line-2);
+	--color-ink: var(--ink);
+	--color-ink-2: var(--ink-2);
+	--color-field: var(--field);
+	--color-on-field: var(--on-field);
+	--color-accent: var(--accent);
+	--color-accent-hover: var(--accent-hover);
+	--color-on-accent: var(--on-accent);
+	--color-mark: var(--mark);
+	--color-live: var(--s-live);
+	--color-wait: var(--s-wait);
+	--color-fail: var(--s-fail);
+	--color-data: var(--s-data);
+}
 
 @layer base {
 	body {
 		margin: 0;
-		font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
-			'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+		background: var(--bg);
+		color: var(--ink);
 		-webkit-font-smoothing: antialiased;
 		-moz-osx-font-smoothing: grayscale;
 	}
 
-	code {
-		font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
-	}
-}
-
-/*
-  The default border color has changed to `currentColor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
-@layer base {
 	*,
 	::after,
 	::before,
 	::backdrop,
 	::file-selector-button {
-		border-color: var(--color-gray-200, currentColor);
+		border-color: var(--line);
+	}
+
+	button:not(:disabled) {
+		cursor: pointer;
+	}
+
+	:focus-visible {
+		outline: 2px solid var(--focus);
+		outline-offset: 2px;
 	}
 }
 
@@ -60,8 +169,8 @@
 	width: 14px;
 	height: 28px;
 	border-radius: 4px;
-	background: #f4f4f5;
-	border: 2px solid #a855f7;
+	background: var(--ink);
+	border: 2px solid var(--accent);
 	cursor: ew-resize;
 }
 
@@ -70,8 +179,8 @@
 	width: 10px;
 	height: 24px;
 	border-radius: 4px;
-	background: #f4f4f5;
-	border: 2px solid #a855f7;
+	background: var(--ink);
+	border: 2px solid var(--accent);
 	cursor: ew-resize;
 }
 

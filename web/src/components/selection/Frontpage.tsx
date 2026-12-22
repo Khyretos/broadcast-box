@@ -1,45 +1,35 @@
-import { useContext, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router'
 import AvailableStreams from "./AvailableStreams";
 import { HeaderContext } from '../../providers/HeaderProvider';
 import { LocaleContext } from '../../providers/LocaleProvider';
 import Button from '../shared/Button';
+import Card from '../shared/Card';
 import Toggle from '../shared/Toggle';
 import Input from '../shared/Input';
 
 const Frontpage = () => {
 	const { locale } = useContext(LocaleContext)
 	const { setTitle } = useContext(HeaderContext)
-	const [isDisabledSubmit, setIsDisabledSubmit] = useState(true)
 	const [streamType, setStreamType] = useState<'Watch' | 'Share'>('Watch');
 	const [streamKey, setStreamKey] = useState("")
 	const navigate = useNavigate()
-	setTitle("")
+
+	useEffect(() => setTitle(""), [setTitle])
 
 	const onSubmit = () => {
-		if (!streamKey || streamKey === '') {
+		if (streamKey === '') {
 			return;
 		}
 
-		if (streamType === "Share") {
-			navigate(`/publish/${streamKey}`)
-		}
-
-		if (streamType === "Watch") {
-			navigate(`/${streamKey}`)
-		}
+		navigate(streamType === "Share" ? `/publish/${streamKey}` : `/${streamKey}`)
 	}
-	const onKeyUp = () => setIsDisabledSubmit(() => streamKey === '')
 
 	return (
-		<div className='flex mx-auto max-w-2xl pt-18 gap-2'>
+		<div className='mx-auto grid max-w-5xl items-start gap-6 px-4 py-6 md:grid-cols-[1fr_22rem] md:py-10'>
+			<AvailableStreams />
 
-			<div className='flex flex-col rounded-md bg-gray-800 shadow-md p-8 gap-2'>
-				<h2 className="font-light leading-tight text-4xl mt-0 mb-2">{locale.frontpage.welcome}</h2>
-				<p>{locale.frontpage.welcome_subtitle}</p>
-
-				<div className='mt-4' />
-
+			<Card title={locale.frontpage.watch_or_stream} classNames="h-auto!">
 				<Toggle
 					titleLeft={locale.frontpage.toggle_watch}
 					onClickLeft={() => setStreamType("Watch")}
@@ -50,36 +40,31 @@ const Frontpage = () => {
 					iconRight='Camera'
 
 					selected={streamType === "Watch" ? "Left" : "Right"}
-
 				/>
 
-				<div className='flex flex-col justify-center'>
-					<Input
-						label="Stream key"
-						value={streamKey}
-						setValue={setStreamKey}
-						hasAutofocus={true}
-						placeholder={streamType === "Share" ?
-							locale.frontpage.stream_input_placeholder_share :
-							locale.frontpage.stream_input_placeholder_join}
-						onKeyUp={onKeyUp}
-						onEnterKeyUp={onSubmit}
-					/>
+				<Input
+					label={locale.frontpage.stream_input_label}
+					value={streamKey}
+					setValue={setStreamKey}
+					hasAutofocus={true}
+					placeholder={streamType === "Share" ?
+						locale.frontpage.stream_input_placeholder_share :
+						locale.frontpage.stream_input_placeholder_join}
+					onEnterKeyUp={onSubmit}
+				/>
 
-					<Button
-						title={streamType === "Share" ?
-							locale.frontpage.stream_button_stream_start :
-							locale.frontpage.stream_button_stream_join
-						}
-						center
-						isDisabled={isDisabledSubmit}
-						onClick={onSubmit}
-						stretch
-					/>
-				</div>
-
-				<AvailableStreams />
-			</div>
+				<Button
+					title={streamType === "Share" ?
+						locale.frontpage.stream_button_stream_start :
+						locale.frontpage.stream_button_stream_join
+					}
+					color="Accept"
+					center
+					isDisabled={streamKey === ''}
+					onClick={onSubmit}
+					stretch
+				/>
+			</Card>
 		</div>
 	)
 }

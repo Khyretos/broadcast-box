@@ -24,11 +24,11 @@ export default function ModalMessageBox(props: Props) {
 	return (
 		<div className="flex justify-center items-center h-screen absolute z-10">
 			<div
-				className="fixed inset-0 bg-transparent flex items-center justify-center"
+				className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center"
 				onClick={() => props.canCloseOnBackgroundClick && props.onDeny?.()}
 			>
 				<div
-					className="p-6 rounded-lg shadow-lg w-1/2 bg-gray-800"
+					className="p-6 rounded-lg shadow-lg w-[calc(100%-2rem)] max-w-md border border-line bg-surface"
 					onClick={(e) => e.stopPropagation()}
 				>
 					<h2 className="text-lg font-semibold">{props.title}</h2>

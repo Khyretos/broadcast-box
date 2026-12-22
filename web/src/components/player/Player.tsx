@@ -368,7 +368,7 @@ const Player = (props: PlayerProps) => {
 			<div
 				key={`${streamVideoPlayerId}`}
 				id={streamVideoPlayerId}
-				className={`inline-block w-full relative z-0 rounded-md ${fillContainer ? "h-full" : "aspect-video"}`}
+				className={`on-video inline-block w-full relative z-0 rounded-md ${fillContainer ? "h-full" : "aspect-video"}`}
 				style={cinemaMode ? {
 					maxHeight: '100vh',
 					maxWidth: '100vw',
@@ -385,7 +385,7 @@ const Player = (props: PlayerProps) => {
 					w-full
 					h-full
 					z-20
-					${streamState !== "Playing" && "bg-gray-950"}
+					${streamState !== "Playing" && "bg-black"}
 					${streamState === "Playing" && `
 						transition-opacity
 						duration-500
@@ -401,7 +401,7 @@ const Player = (props: PlayerProps) => {
 							<div
 								onClick={stopOverlayClickPropagation}
 								onDoubleClick={stopOverlayClickPropagation}
-								className="player-drag-handle bg-blue-950 w-full flex flex-row gap-2 h-1/14 p-1 max-h-8 min-h-8 rounded-md cursor-move">
+								className="player-drag-handle bg-black/75 w-full flex flex-row gap-2 h-1/14 p-1 max-h-8 min-h-8 rounded-md cursor-move">
 
 								<span className="player-drag-cancel flex h-full items-center cursor-pointer">
 									<PlayPauseComponent videoRef={videoRef} />
@@ -469,7 +469,7 @@ const Player = (props: PlayerProps) => {
 								onToggleClips();
 							}}
 							title={locale.clips.button_toggle_title}
-							className={`p-2 rounded-full border ${isClipsOpen ? 'bg-purple-600 border-purple-500 text-white' : 'bg-black/60 border-gray-700 text-gray-200 hover:bg-gray-800'}`}
+							className={`p-2 rounded-full border ${isClipsOpen ? 'bg-white border-white text-black' : 'bg-black/60 border-line text-ink hover:bg-hover'}`}
 						>
 							<FilmIcon className="h-5 w-5" />
 						</button>
@@ -482,7 +482,7 @@ const Player = (props: PlayerProps) => {
 								e.stopPropagation();
 								onToggleChat();
 							}}
-							className={`p-2 rounded-full border ${isChatOpen ? 'bg-blue-600 border-blue-500 text-white' : 'bg-black/60 border-gray-700 text-gray-200 hover:bg-gray-800'}`}
+							className={`p-2 rounded-full border ${isChatOpen ? 'bg-white border-white text-black' : 'bg-black/60 border-line text-ink hover:bg-hover'}`}
 						>
 							<ChatBubbleLeftRightIcon className="h-5 w-5" />
 						</button>
@@ -495,8 +495,8 @@ const Player = (props: PlayerProps) => {
 									e.stopPropagation();
 									onCloseStream();
 								}}
-								className="p-2 rounded-full bg-red-400 hover:bg-red-500">
-								<XMarkIcon className="h-6 w-6 text-black" />
+								className="p-2 rounded-full border bg-black/60 border-line text-ink hover:bg-hover">
+								<XMarkIcon className="h-5 w-5" />
 							</button>
 						)}
 					</div>
@@ -509,7 +509,7 @@ const Player = (props: PlayerProps) => {
 					autoPlay
 					muted={isVideoMuted}
 					playsInline
-					className="rounded-md w-full h-full relative bg-gray-950"
+					className="rounded-md w-full h-full relative bg-black"
 					onPlaying={() => setStreamState("Playing")}
 					onLoadStart={() => setStreamState("Loading")}
 					onVolumeChange={(event) => {

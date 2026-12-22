@@ -17,13 +17,13 @@ export default function Card(props: Props) {
 
 	return (
 		<div
-			className={`flex flex-col p-2 rounded-lg shadow-lg bg-gray-800 h-full border-1 border-gray-700 ${props.classNames}`}
+			className={`flex flex-col gap-3 p-4 rounded-xl bg-surface h-full border border-line ${props.classNames ?? ""}`}
 			onClick={(e) => e.stopPropagation()}
 		>
 			{!!props.title && (
 				<h2 className="text-lg font-semibold">{props.title}</h2>
 			)}
-			{!!props.subTitle && <p className="mb-2">{props.subTitle}</p>}
+			{!!props.subTitle && <p className="text-ink-2">{props.subTitle}</p>}
 
 			{props.children}
 
@@ -32,7 +32,7 @@ export default function Card(props: Props) {
 					<div className="flex flex-row justify-items-stretch gap-4 ">
 						{props.onAccept !== null && (
 							<button
-								className="bg-green-700 text-white px-4 py-2 rounded"
+								className="rounded-lg bg-accent px-4 py-2 font-semibold text-on-accent hover:bg-accent-hover"
 								onClick={() => props.onAccept?.()}
 							>
 								{locale.shared_component_card.button_accept}

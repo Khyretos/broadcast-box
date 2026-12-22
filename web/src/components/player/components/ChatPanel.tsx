@@ -57,7 +57,7 @@ const getNameColor = (displayName: string) => {
 const ChatGif = (props: { url: string }) => {
 	const [failed, setFailed] = useState(false);
 	if (failed) {
-		return <a href={props.url} target="_blank" rel="noopener noreferrer nofollow" className="break-all text-blue-300 underline">{props.url}</a>;
+		return <a href={props.url} target="_blank" rel="noopener noreferrer nofollow" className="break-all text-ink underline">{props.url}</a>;
 	}
 	return (
 		<img
@@ -108,17 +108,18 @@ const ChatMessage = memo(function ChatMessage(props: { message: Message; emotes:
 	});
 
 	return (
-		<div className="bg-gray-900/40 p-2">
+		<div className="bg-surface p-2">
 			<div className="flex items-center gap-2 text-xs">
 				<span
-					className="max-w-56 truncate font-bold"
-					style={{ color: getNameColor(message.displayName) }}
-				>
+					className="h-2.5 w-2.5 shrink-0 rounded-full"
+					style={{ background: getNameColor(message.displayName) }}
+				/>
+				<span className="max-w-56 truncate font-bold">
 					{message.displayName}
 				</span>
-				<span className="text-gray-400">{timestamp}</span>
+				<span className="text-ink-2">{timestamp}</span>
 			</div>
-			<p className="mt-1 break-words text-sm text-gray-100">{renderMessageText(message, emotes, gifHosts)}</p>
+			<p className="mt-1 break-words text-sm text-ink">{renderMessageText(message, emotes, gifHosts)}</p>
 		</div>
 	);
 });
@@ -274,7 +275,7 @@ const ChatComposer = memo(function ChatComposer(props: ChatComposerProps) {
 		<form
 			ref={composerRef}
 			onSubmit={submit}
-			className="border-t border-gray-700 bg-gray-900/70 p-3"
+			className="border-t border-line bg-panel-2 p-3"
 		>
 			<div className="relative flex items-center gap-2">
 				{picker && (
@@ -298,7 +299,7 @@ const ChatComposer = memo(function ChatComposer(props: ChatComposerProps) {
 						}
 					}}
 					disabled={!onReaction}
-					className={`inline-flex h-9 w-9 shrink-0 touch-none select-none items-center justify-center rounded-md border border-gray-700 hover:bg-gray-700 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 ${picker === "reaction" ? "bg-gray-700" : "bg-gray-800"}`}
+					className={`inline-flex h-9 w-9 shrink-0 touch-none select-none items-center justify-center rounded-md border border-line hover:bg-hover active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 ${picker === "reaction" ? "bg-hover" : "bg-input"}`}
 					title={locale.button_reaction_hold_hint}
 					aria-label={locale.button_reaction_hold_hint}
 				>
@@ -308,7 +309,7 @@ const ChatComposer = memo(function ChatComposer(props: ChatComposerProps) {
 				<button
 					type="button"
 					onClick={() => setPicker((open) => open === "chat" ? undefined : "chat")}
-					className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-gray-700 hover:bg-gray-700 ${picker === "chat" ? "bg-gray-700 text-yellow-300" : "bg-gray-800 text-gray-100"}`}
+					className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-line hover:bg-hover ${picker === "chat" ? "bg-hover text-ink" : "bg-input text-ink"}`}
 					title={locale.button_emoji_title}
 				>
 					<FaceSmileIcon className="h-5 w-5" />
@@ -321,13 +322,13 @@ const ChatComposer = memo(function ChatComposer(props: ChatComposerProps) {
 					maxLength={2000}
 					onChange={(event) => setText(event.target.value)}
 					placeholder={locale.placeholder_input}
-					className="h-9 min-w-0 flex-1 rounded-md border border-gray-700 bg-gray-800 px-3 text-sm text-gray-100 placeholder:text-gray-400 focus:outline-hidden"
+					className="h-9 min-w-0 flex-1 rounded-md border border-line bg-input px-3 text-sm text-ink placeholder:text-ink-2 focus:outline-hidden"
 				/>
 
 				<button
 					type="button"
 					onClick={onNameRequested}
-					className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-gray-700 bg-gray-800 text-gray-100 hover:bg-gray-700"
+					className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-line bg-input text-ink hover:bg-hover"
 					title={locale.button_change_display_name_title}
 				>
 					<PencilSquareIcon className="h-5 w-5" />
@@ -336,7 +337,7 @@ const ChatComposer = memo(function ChatComposer(props: ChatComposerProps) {
 				<button
 					type="submit"
 					disabled={!canSend}
-					className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-blue-600 text-white disabled:cursor-not-allowed disabled:bg-gray-700 disabled:text-gray-400"
+					className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-accent text-on-accent disabled:cursor-not-allowed disabled:bg-hover disabled:text-ink-2"
 					title={locale.button_send_title}
 				>
 					<PaperAirplaneIcon className="h-5 w-5" />
@@ -344,7 +345,7 @@ const ChatComposer = memo(function ChatComposer(props: ChatComposerProps) {
 			</div>
 
 			{text.length > 1800 && (
-				<div className="mt-1 text-right text-xs text-gray-400">
+				<div className="mt-1 text-right text-xs text-ink-2">
 					{text.length}/2000
 				</div>
 			)}
@@ -354,14 +355,14 @@ const ChatComposer = memo(function ChatComposer(props: ChatComposerProps) {
 
 const statusColorClass = (status: ChatStatus) => {
 	if (status === "connected") {
-		return "bg-green-500";
+		return "bg-live";
 	}
 
 	if (status === "connecting") {
-		return "animate-pulse bg-yellow-400";
+		return "animate-pulse bg-wait";
 	}
 
-	return "bg-red-500";
+	return "bg-fail";
 };
 
 const getLocalizedStatus = (status: ChatStatus, locale: { status_connecting: string; status_connected: string; status_error: string; status_disconnected: string }) => {
@@ -456,7 +457,7 @@ const ChatPanel = (props: ChatPanelProps) => {
 	);
 
 	const base =
-		"flex flex-col overflow-hidden rounded-md border border-gray-700 bg-slate-900 text-gray-100 transition-[height,max-height,width,opacity,transform,border-color] duration-200 ease-out";
+		"flex flex-col overflow-hidden rounded-md border border-line bg-surface text-ink transition-[height,max-height,width,opacity,transform,border-color] duration-200 ease-out";
 	const belowHeightClass = variant === "compact-below" ? "h-80" : "h-96";
 	const panelClassName = variant === "fill"
 		? `${base} ${isOpen ? "min-h-0 flex-1 opacity-100" : "hidden"}`
@@ -472,13 +473,13 @@ const ChatPanel = (props: ChatPanelProps) => {
 		<div
 			className={panelClassName}
 		>
-			<div className="flex items-center justify-between border-b border-gray-700 bg-gray-900/70 px-3 py-2">
+			<div className="flex items-center justify-between border-b border-line bg-panel-2 px-3 py-2">
 				<div className="flex items-center gap-2 text-sm font-semibold">
 					<ChatBubbleLeftRightIcon className="h-4 w-4" />
 					<span>{locale.chat.title}</span>
 				</div>
 
-				<div className="flex items-center gap-2 text-xs text-gray-300">
+				<div className="flex items-center gap-2 text-xs text-ink-2">
 					<span
 						className={`inline-flex h-2.5 w-2.5 rounded-full ${statusColorClass(status)}`}
 					/>
@@ -489,22 +490,21 @@ const ChatPanel = (props: ChatPanelProps) => {
 			<div
 				ref={messageListRef}
 				onScroll={onMessageListScroll}
-				style={{ colorScheme: "dark" }}
 				className="min-h-0 flex-1 overflow-y-auto px-3 py-2"
 			>
 				{error && (
-					<div className="mb-2 rounded-md border border-red-400 bg-red-950/40 px-2 py-1 text-xs text-red-200">
+					<div className="mb-2 rounded-md border border-fail bg-surface px-2 py-1 text-xs text-ink">
 						{error}
 					</div>
 				)}
 				{sendError && (
-					<div className="mb-2 rounded-md border border-red-400 bg-red-950/40 px-2 py-1 text-xs text-red-200">
+					<div className="mb-2 rounded-md border border-fail bg-surface px-2 py-1 text-xs text-ink">
 						{sendError}
 					</div>
 				)}
 
 				{!error && messages.length === 0 && status === "connected" && (
-					<div className="text-xs text-gray-400">{locale.chat.no_messages_yet}</div>
+					<div className="text-xs text-ink-2">{locale.chat.no_messages_yet}</div>
 				)}
 
 				<div className="space-y-0">

@@ -56,6 +56,28 @@ interface StatusProviderProps {
 
 const STATUS_POLL_INTERVAL_MS = 5000;
 
+// How far back the bitrate charts look
+export const BITRATE_WINDOW_MS = 10 * 60 * 1000;
+
+export interface BitrateSample {
+	time: number;
+	bytesPerSecond: number;
+}
+
+type BitrateHistory = Record<string, BitrateSample[]>;
+
+// Streams that are no longer live are left out, so their history goes too
+const addBitrateSamples = (history: BitrateHistory, result: StatusResult[], time: number): BitrateHistory => {
+	const next: BitrateHistory = {};
+	for (const status of result) {
+		next[status.streamKey] = [
+			...(history[status.streamKey] ?? []).filter((sample) => time - sample.time <= BITRATE_WINDOW_MS),
+			{ time, bytesPerSecond: status.videoTracks.reduce((sum, track) => sum + track.bitrate, 0) },
+		];
+	}
+	return next;
+};
+
 class FetchError extends Error {
 	status: number;
 
@@ -88,6 +110,8 @@ const fetchStatus = (
 
 interface StatusProviderContextProps {
 	activeStreamsStatus: StatusResult[] | undefined
+	bitrateHistory: BitrateHistory
+	isStatusDisabled: boolean
 	currentStreamStatus: StreamStatus | undefined,
 	refreshStatus: () => void
 	subscribe: () => void
@@ -98,6 +122,8 @@ interface StatusProviderContextProps {
 
 export const StatusContext = React.createContext<StatusProviderContextProps>({
 	activeStreamsStatus: undefined,
+	bitrateHistory: {},
+	isStatusDisabled: false,
 	currentStreamStatus: undefined,
 	refreshStatus: () => { },
 	subscribe: () => { },
@@ -107,17 +133,23 @@ export const StatusContext = React.createContext<StatusProviderContextProps>({
 
 export function StatusProvider(props: StatusProviderProps) {
 	const [streamStatus, setStreamStatus] = useState<StatusResult[] | undefined>(undefined)
+	const [bitrateHistory, setBitrateHistory] = useState<BitrateHistory>({})
+	const [isStatusDisabled, setIsStatusDisabled] = useState(false)
 	const [currentStreamStatus, setCurrentStreamStatusState] = useState<StreamStatus | undefined>(undefined)
 	const intervalRef = useRef<number | undefined>(undefined)
 	const subscribers = useRef<number>(0)
 
 	const fetchStatusResultHandler = useCallback((result: StatusResult[]) => {
 		setStreamStatus(() => result);
+		setIsStatusDisabled(false);
+		const now = Date.now();
+		setBitrateHistory((history) => addBitrateSamples(history, result, now));
 	}, [])
 
 	const fetchStatusErrorHandler = useCallback((error: FetchError) => {
 		if (error.status === 503) {
 			setStreamStatus(() => undefined);
+			setIsStatusDisabled(true);
 		}
 	}, [])
 
@@ -166,12 +198,14 @@ export function StatusProvider(props: StatusProviderProps) {
 
 	const state = useMemo<StatusProviderContextProps>(() => ({
 		activeStreamsStatus: streamStatus,
+		bitrateHistory: bitrateHistory,
+		isStatusDisabled: isStatusDisabled,
 		currentStreamStatus: currentStreamStatus,
 		refreshStatus: refreshStatusContext,
 		subscribe: subscribe,
 		unsubscribe: unsubscribe,
 		setCurrentStreamStatus: setCurrentStreamStatus
-	}), [currentStreamStatus, refreshStatusContext, setCurrentStreamStatus, streamStatus, subscribe, unsubscribe]);
+	}), [bitrateHistory, currentStreamStatus, isStatusDisabled, refreshStatusContext, setCurrentStreamStatus, streamStatus, subscribe, unsubscribe]);
 
 	return (
 		<StatusContext.Provider value={state}>
